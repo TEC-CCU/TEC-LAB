@@ -6,6 +6,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Research - TEC Lab</title>
+    <meta name="description" content="TEC Lab research projects: combustion kinetics and soot formation, microchannel heat sinks, and battery thermal management for electric vehicles.">
+    <meta property="og:title" content="Research - TEC Lab">
+    <meta property="og:description" content="TEC Lab research projects: combustion kinetics and soot formation, microchannel heat sinks, and battery thermal management for electric vehicles.">
+    <meta property="og:type" content="website">
     <link rel="icon" type="image/png" href="tec-logo.png">
     <style>
         :root {
@@ -334,6 +338,7 @@
                 <li><a href="publications.html">Publications</a></li>
                 <li><a href="calendar.html">Calendar</a></li>
                                 <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="zh.html" lang="zh-Hant">中文</a></li>
             </ul>
         </div>
     </nav>
@@ -354,9 +359,9 @@
             <div class="project-showcase">
                 <div class="image-slider" id="slider1">
                     <div class="slider-images">
-                        <div class="slide"><img src="combustion-img1.jpg" alt="Combustion 1"></div>
-                        <div class="slide"><img src="combustion-img2.jpg" alt="Combustion 2"></div>
-                        <div class="slide"><img src="combustion-img3.jpg" alt="Combustion 3"></div>
+                        <div class="slide"><img src="combustion-img1.jpg" alt="Flame simulation grid, steps of soot formation, and grid independence check"></div>
+                        <div class="slide"><img src="combustion-img2.jpg" alt="Neural network used to reduce the n-dodecane mechanism, and number of species removed"></div>
+                        <div class="slide"><img src="combustion-img3.jpg" alt="Simulated and measured flame temperature and soot, with temperature and species fields"></div>
                     </div>
                     <div class="slider-nav">
                         <div class="slider-dot active" onclick="goToSlide(0, 'slider1')"></div>
@@ -382,6 +387,13 @@
                         </ul>
                     </div>
 
+                    <div class="highlights">
+                        <h4>Latest Work: Ammonia and Hydrogen Blends</h4>
+                        <p class="project-description" style="margin-bottom:0.75rem">Ammonia and hydrogen contain no carbon, so blending them with hydrocarbon fuels is a way to cut carbon emissions. Our 2026 CFD study in <em>Fuel</em> examines how C–N–H chemistry, PAH growth and soot formation behave in ethylene/ammonia/hydrogen flames.</p>
+                        <a href="https://doi.org/10.1016/j.fuel.2026.138737" style="color:var(--primary-hover);font-weight:600" target="_blank" rel="noopener">Read the Fuel paper →</a><br>
+                        <a href="https://doi.org/10.1002/kin.21775" style="color:var(--primary-hover);font-weight:600" target="_blank" rel="noopener">Read the n-dodecane paper →</a>
+                    </div>
+
                     <div class="tags">
                         <span class="tag">CFD Modeling</span>
                         <span class="tag">Machine Learning</span>
@@ -398,17 +410,8 @@
             <p class="section-subtitle">Optimizing microchannel heat sinks for high-performance cooling applications</p>
             
             <div class="project-showcase">
-                <div class="image-slider" id="slider2">
-                    <div class="slider-images">
-                        <div class="slide"><img src="thermal-img1.jpg" alt="Thermal 1"></div>
-                        <div class="slide"><img src="thermal-img2.jpg" alt="Thermal 2"></div>
-                        <div class="slide"><img src="thermal-img3.jpg" alt="Thermal 3"></div>
-                    </div>
-                    <div class="slider-nav">
-                        <div class="slider-dot active" onclick="goToSlide(0, 'slider2')"></div>
-                        <div class="slider-dot" onclick="goToSlide(1, 'slider2')"></div>
-                        <div class="slider-dot" onclick="goToSlide(2, 'slider2')"></div>
-                    </div>
+                <div class="image-slider">
+                    <div class="slide"><img src="microchannel-manifolds.svg" alt="Simplified drawing of three microchannel heat sink manifolds: rectangular, rectangular with semi-circular ends, and divergent-convergent"></div>
                 </div>
 
                 <div class="project-content">
@@ -428,11 +431,48 @@
                         </ul>
                     </div>
 
+                    <p><a href="https://doi.org/10.17485/ijst/2016/v9i36/101406" style="color:var(--primary-hover);font-weight:600" target="_blank" rel="noopener">Read the microchannel paper →</a></p>
+
                     <div class="tags">
                         <span class="tag">Heat Transfer</span>
                         <span class="tag">Microchannels</span>
                         <span class="tag">CFD Analysis</span>
                         <span class="tag">Manifold Design</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project 3 -->
+        <section class="research-section" id="battery" style="scroll-margin-top:80px">
+            <h2 class="section-title">Battery Thermal Management</h2>
+            <p class="section-subtitle">From conventional cooling to AI-driven thermal control for electric vehicles</p>
+
+            <div class="project-showcase">
+                <div class="project-content">
+                    <h3>Cooling and Smart Control for EV Batteries</h3>
+                    <p class="project-description">
+                        Electric vehicle batteries must stay within a safe temperature range while they charge quickly and deliver high power. Our review in the <em>Journal of Power Sources</em> connects how cells produce heat, how cooling systems are designed, and how intelligent control can manage both lithium-ion and emerging solid-state batteries.
+                    </p>
+
+                    <div class="highlights">
+                        <h4>Topics Covered</h4>
+                        <ul>
+                            <li>Heat generation in lithium-ion and solid-state cells</li>
+                            <li>Indirect liquid, immersion and hybrid cooling</li>
+                            <li>Thermal demands of fast charging</li>
+                            <li>Physics-informed machine learning and digital twins</li>
+                            <li>Predictive control and reinforcement learning</li>
+                        </ul>
+                    </div>
+
+                    <p><a href="https://doi.org/10.1016/j.jpowsour.2026.241872" style="color:var(--primary-hover);font-weight:600" target="_blank" rel="noopener">Read the review paper →</a></p>
+
+                    <div class="tags">
+                        <span class="tag">Electric Vehicles</span>
+                        <span class="tag">Battery Cooling</span>
+                        <span class="tag">Machine Learning</span>
+                        <span class="tag">Solid-State Batteries</span>
                     </div>
                 </div>
             </div>
@@ -501,8 +541,7 @@
 
     <script>
         let currentSlide = {
-            'slider1': 0,
-            'slider2': 0
+            'slider1': 0
         };
 
         function goToSlide(index, sliderId) {
