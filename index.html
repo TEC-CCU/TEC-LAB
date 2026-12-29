@@ -404,6 +404,7 @@
         .logo { white-space: nowrap; }
         @media (max-width: 768px) { .logo-img { height: 44px; } }
     </style>
+    <link rel="stylesheet" href="wide.css?v=1">
 </head>
 <body>
     <nav>
@@ -413,6 +414,7 @@
                 <li><a href="research.html">Research</a></li>
                 <li><a href="team.html">Team</a></li>
                 <li><a href="publications.html">Publications</a></li>
+                <li><a href="activities.html">Activities</a></li>
                 <li><a href="calendar.html">Calendar</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li><a href="zh.html" lang="zh-Hant">中文</a></li>
@@ -426,7 +428,7 @@
         <p>Advancing Engineering Through Computational Simulation</p>
         <div class="hero-buttons">
             <a href="research.html" class="btn btn-primary">Explore Research</a>
-            <a href="#contact" class="btn btn-secondary">Join Our Lab</a>
+            <a href="team.html#join" class="btn btn-secondary">Join Our Lab</a>
         </div>
     </section>
 
@@ -437,7 +439,7 @@
         <div class="research-grid">
             <a href="research.html" style="text-decoration: none; color: inherit;">
                 <div class="research-card">
-                    <div class="research-icon">🔥</div>
+                    <div class="research-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-6.8 0-3.2-2-5.2-3.4-7.2-.4 1.6-1.2 2.4-2.2 2.8C13.800 7 12 3.800 9.500 2c.2 3.600-4.500 7-4.500 12.800C5 19.200 8 22 12 22z"/><path d="M12 22c-1.800 0-3-1.300-3-3.100 0-1.900 1.500-2.900 3-4.900 1.500 2 3 3 3 4.900 0 1.800-1.200 3.100-3 3.100z"/></svg></div>
                     <h3>Chemical Kinetics & Combustion</h3>
                     <p>Advanced computational modeling of fuel combustion processes and chemical reaction mechanisms for energy applications.</p>
                 </div>
@@ -445,7 +447,7 @@
             
             <a href="research.html" style="text-decoration: none; color: inherit;">
                 <div class="research-card">
-                    <div class="research-icon">❄️</div>
+                    <div class="research-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.300 7l17.400 10M20.700 7 3.300 17M9.500 3.500 12 6l2.500-2.500M9.500 20.500 12 18l2.500 2.500M3.200 10.500l3.400-.9-.9-3.400M20.800 13.500l-3.400.9.9 3.400M20.800 10.500l-3.400-.9.9-3.400M3.200 13.500l3.400.9-.9 3.400"/></svg></div>
                     <h3>Thermal Management</h3>
                     <p>Cooling system design and optimization for electronics, automotive, and industrial equipment.</p>
                 </div>
@@ -453,7 +455,7 @@
 
             <a href="research.html#battery" style="text-decoration: none; color: inherit;">
                 <div class="research-card">
-                    <div class="research-icon">🔋</div>
+                    <div class="research-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10.500v3M11.500 8.800 8.500 12.200h4l-3 3.200"/></svg></div>
                     <h3>Battery Thermal Management</h3>
                     <p>Cooling and AI-driven thermal control for lithium-ion and solid-state batteries in electric vehicles.</p>
                 </div>
@@ -499,20 +501,21 @@
         <h2 class="section-title">About Our Lab</h2>
         <p class="section-subtitle">Training the next generation of CAE/CFD engineers</p>
         
-        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
-            <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+        <div class="about-grid">
+            <p>
                 The Thermal Engineering and Computing (TEC) Lab uses computational and experimental tools to study thermal-fluid problems, with emphasis on chemical kinetics, cooling systems, complex fluids, and advanced energy applications. Our lab trains MS and PhD students to become highly competent CAE/CFD engineers ready for careers in automotive, aerospace, electronics, and energy industries.
             </p>
-            <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+            <p>
                 We welcome graduate students at both Master's and Doctoral levels. MS students typically complete their degree in 2 years, focusing on applied research projects and developing strong computational skills. PhD students engage in 3-4 years of advanced research, contributing original methodologies and publications to the field of thermal-fluid sciences.
             </p>
-            <p style="font-size: 1.125rem; color: var(--text-secondary);">
+            <p>
                 Our graduates gain hands-on experience with industry-standard CFD software (ANSYS, COMSOL, OpenFOAM) and emerging technologies including AI/ML integration. They are well-prepared for successful careers in both industry and academia.
             </p>
         </div>
     </div>
 
-    <div class="container" id="team">
+    <section class="pi-band" id="team">
+    <div class="container reveal">
         <h2 class="section-title">Principal Investigator</h2>
         <p class="section-subtitle">Leading the Thermal Engineering and Computing Lab
       </p>
@@ -543,6 +546,23 @@
             </div>
         </div>
     </div>
+    </section>
+
+    <section class="container reveal" id="visit" style="scroll-margin-top:90px">
+        <h2 class="section-title">Visit Our Lab</h2>
+        <p class="section-subtitle">Find us on the National Chung Cheng University campus</p>
+        <div class="visit">
+            <div class="visit-info">
+                <h3>TEC Lab</h3>
+                <p class="room">Room 317A</p>
+                <p>College of Engineering II<br>
+                    National Chung Cheng University<br>
+                    Minxiong Township, Chiayi County 621301</p>
+                <p><a class="visit-link" href="https://www.google.com/maps/search/?api=1&amp;query=23.5621211%2C120.4785526&amp;query_place_id=ChIJ2_KiN1S-bjQRbmgm1GbV3sk" target="_blank" rel="noopener">Open in Google Maps</a></p>
+            </div>
+            <iframe title="Map of College of Engineering II, National Chung Cheng University" src="https://maps.google.com/maps?q=23.5621211,120.4785526&amp;z=17&amp;hl=en&amp;output=embed" loading="lazy" allowfullscreen></iframe>
+        </div>
+    </section>
 
     <footer id="contact">
         <div class="footer-content">
@@ -550,50 +570,43 @@
                 <div class="footer-section">
                     <h4>Contact</h4>
                     <ul>
-                        <li>Department of Mechanical Engineering</li>
-                        <li>National Chung Cheng University</li>
                         <li>Email: <a href="mailto:anurag@ccu.edu.tw">anurag@ccu.edu.tw</a></li>
                         <li>Phone: (05) 272-0411 ext. 33317</li>
                         <li>Office: 525, College of Engineering II</li>
-                        <li>Minxiong Township, Chiayi County 621301</li>
+                        <li>Lab: Room 317A, College of Engineering II</li>
                     </ul>
                 </div>
-                
+
+                <div class="footer-section">
+                    <h4>Find Us</h4>
+                    <ul>
+                        <li>Department of Mechanical Engineering</li>
+                        <li>National Chung Cheng University</li>
+                        <li>Minxiong Township, Chiayi County 621301</li>
+                        <li><a href="index.html#visit">See the map →</a></li>
+                    </ul>
+                </div>
+
                 <div class="footer-section">
                     <h4>Quick Links</h4>
                     <ul>
                         <li><a href="research.html">Research Projects</a></li>
                         <li><a href="team.html">Meet Our Team</a></li>
-                        <li><a href="publications.html">Publications</a></li>
-                        <li><a href="https://deptime.ccu.edu.tw/?Lang=en">Department Website</a></li>
-                        <li><a href="https://www.ccu.edu.tw/?Lang=en">University Website</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-section">
-                    <h4>CAE/CFD Job Boards - International</h4>
-                    <ul>
-                        <li><a href="https://www.indeed.com/jobs?q=cfd+engineer&l=">Indeed</a></li>
-                        <li><a href="https://www.linkedin.com/jobs/search?keywords=Computational%20Fluid%20Dynamics%20%28CFD%29">LinkedIn</a></li>
-                        <li><a href="https://www.glassdoor.com/Job/cfd-jobs-SRCH_KE0,3.htm">Glassdoor</a></li>
-                        <li><a href="https://www.cfd-online.com/Jobs/">CFD-Online</a></li>
-                        <li><a href="https://www.google.com/search?q=CFD+jobs+mechanical">Google Jobs</a></li>
+                        <li><a href="team.html#join">Join Us</a></li>
+                        <li><a href="activities.html">Activities</a></li>
+                        <li><a href="calendar.html">Calendar</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-section">
-                    <h4>CAE/CFD Job Boards - Taiwan/China</h4>
+                    <h4>University</h4>
                     <ul>
-                        <li><a href="https://www.104.com.tw/jobs/search/?keyword=%E7%86%B1%E6%B5%81%20CFD">104 人力銀行</a></li>
-                        <li><a href="https://www.1111.com.tw/job-bank/job-index.asp?ks=%e7%86%b1%e6%b5%81%20cfd">1111 人力銀行</a></li>
-                        <li><a href="https://www.glassdoor.com/Job/china-cfd-jobs-SRCH_IL.0,5_IN48_KO6,9.htm">Glassdoor China</a></li>
-                        <li><a href="https://www.linkedin.com/jobs/search?keywords=%28CFD%29&location=Taipei%2C%20Taiwan">LinkedIn Taiwan</a></li>
-                        <li><a href="https://tw.indeed.com/jobs?q=+CFD&l=">Indeed Taiwan</a></li>
-                        <li><a href="https://www.careerjet.com.tw/cfd-engineer-jobs.html">CareerJet Taiwan</a></li>
+                        <li><a href="https://deptime.ccu.edu.tw/?Lang=en">Department Website</a></li>
+                        <li><a href="https://www.ccu.edu.tw/?Lang=en">University Website</a></li>
                     </ul>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
                 <p>&copy; 2026 Thermal Engineering and Computing Lab, National Chung Cheng University. All rights reserved.</p>
             </div>

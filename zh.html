@@ -404,6 +404,7 @@
         .logo { white-space: nowrap; }
         @media (max-width: 768px) { .logo-img { height: 44px; } }
     </style>
+    <link rel="stylesheet" href="wide.css?v=1">
 </head>
 <body>
     <nav>
@@ -413,6 +414,7 @@
                 <li><a href="research-zh.html">研究</a></li>
                 <li><a href="team-zh.html">團隊</a></li>
                 <li><a href="publications-zh.html">論文發表</a></li>
+                <li><a href="activities-zh.html">活動</a></li>
                 <li><a href="calendar-zh.html">行事曆</a></li>
                 <li><a href="#contact">聯絡資訊</a></li>
                 <li><a href="index.html" lang="en">English</a></li>
@@ -426,7 +428,7 @@
         <p>以計算模擬推動工程進步</p>
         <div class="hero-buttons">
             <a href="research-zh.html" class="btn btn-primary">研究介紹</a>
-            <a href="#contact" class="btn btn-secondary">加入我們</a>
+            <a href="team-zh.html#join" class="btn btn-secondary">加入我們</a>
         </div>
     </section>
 
@@ -437,7 +439,7 @@
         <div class="research-grid">
             <a href="research-zh.html" style="text-decoration: none; color: inherit;">
                 <div class="research-card">
-                    <div class="research-icon">🔥</div>
+                    <div class="research-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-6.8 0-3.2-2-5.2-3.4-7.2-.4 1.6-1.2 2.4-2.2 2.8C13.800 7 12 3.800 9.500 2c.2 3.600-4.500 7-4.500 12.800C5 19.200 8 22 12 22z"/><path d="M12 22c-1.800 0-3-1.300-3-3.100 0-1.900 1.500-2.900 3-4.900 1.500 2 3 3 3 4.900 0 1.800-1.200 3.100-3 3.100z"/></svg></div>
                     <h3>化學動力學與燃燒</h3>
                     <p>針對能源應用，建立燃料燃燒過程與化學反應機制的先進計算模型。</p>
                 </div>
@@ -445,7 +447,7 @@
             
             <a href="research-zh.html" style="text-decoration: none; color: inherit;">
                 <div class="research-card">
-                    <div class="research-icon">❄️</div>
+                    <div class="research-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.300 7l17.400 10M20.700 7 3.300 17M9.500 3.500 12 6l2.500-2.500M9.500 20.500 12 18l2.500 2.500M3.200 10.500l3.400-.9-.9-3.400M20.800 13.500l-3.400.9.9 3.400M20.800 10.500l-3.400-.9.9-3.400M3.200 13.500l3.400.9-.9 3.400"/></svg></div>
                     <h3>熱管理</h3>
                     <p>電子、汽車與工業設備冷卻系統的設計與最佳化。</p>
                 </div>
@@ -453,7 +455,7 @@
 
             <a href="research-zh.html#battery" style="text-decoration: none; color: inherit;">
                 <div class="research-card">
-                    <div class="research-icon">🔋</div>
+                    <div class="research-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10.500v3M11.500 8.800 8.500 12.200h4l-3 3.200"/></svg></div>
                     <h3>電池熱管理</h3>
                     <p>電動車鋰離子電池與固態電池的冷卻技術，以及人工智慧驅動的熱控制。</p>
                 </div>
@@ -499,20 +501,21 @@
         <h2 class="section-title">關於實驗室</h2>
         <p class="section-subtitle">培育新一代 CAE/CFD 工程師</p>
         
-        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
-            <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+        <div class="about-grid">
+            <p>
                 熱工程與計算實驗室 (TEC Lab) 運用計算與實驗工具研究熱流問題，重點包括化學動力學、冷卻系統、複雜流體與先進能源應用。我們培育碩士與博士生成為優秀的 CAE/CFD 工程師，為投入汽車、航太、電子與能源產業做好準備。
             </p>
-            <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+            <p>
                 我們歡迎碩士與博士研究生加入。碩士生通常以 2 年完成學位，著重應用研究並培養扎實的計算能力；博士生進行 3 至 4 年的進階研究，為熱流科學領域提出原創方法並發表論文。
             </p>
-            <p style="font-size: 1.125rem; color: var(--text-secondary);">
+            <p>
                 畢業生具備業界常用 CFD 軟體（ANSYS、COMSOL、OpenFOAM）的實作經驗，並接觸人工智慧與機器學習等新興技術，為產業界與學術界的職涯做好充分準備。
             </p>
         </div>
     </div>
 
-    <div class="container" id="team">
+    <section class="pi-band" id="team">
+    <div class="container reveal">
         <h2 class="section-title">實驗室主持人</h2>
         <p class="section-subtitle">帶領熱工程與計算實驗室
       </p>
@@ -543,6 +546,23 @@
             </div>
         </div>
     </div>
+    </section>
+
+    <section class="container reveal" id="visit" style="scroll-margin-top:90px">
+        <h2 class="section-title">參觀實驗室</h2>
+        <p class="section-subtitle">我們位於國立中正大學校園內</p>
+        <div class="visit">
+            <div class="visit-info">
+                <h3>TEC Lab</h3>
+                <p class="room">317A 室</p>
+                <p>工學院二館<br>
+                    國立中正大學<br>
+                    621301 嘉義縣民雄鄉大學路一段</p>
+                <p><a class="visit-link" href="https://www.google.com/maps/search/?api=1&amp;query=23.5621211%2C120.4785526&amp;query_place_id=ChIJ2_KiN1S-bjQRbmgm1GbV3sk" target="_blank" rel="noopener">在 Google 地圖中開啟</a></p>
+            </div>
+            <iframe title="國立中正大學工學院二館地圖" src="https://maps.google.com/maps?q=23.5621211,120.4785526&amp;z=17&amp;hl=zh-TW&amp;output=embed" loading="lazy" allowfullscreen></iframe>
+        </div>
+    </section>
 
     <footer id="contact">
         <div class="footer-content">
@@ -550,50 +570,43 @@
                 <div class="footer-section">
                     <h4>聯絡資訊</h4>
                     <ul>
-                        <li>機械工程學系</li>
-                        <li>國立中正大學</li>
                         <li>電子郵件： <a href="mailto:anurag@ccu.edu.tw">anurag@ccu.edu.tw</a></li>
                         <li>電話：(05) 272-0411 分機 33317</li>
                         <li>研究室：工學院二館 525 室</li>
-                        <li>621301 嘉義縣民雄鄉大學路一段</li>
+                        <li>實驗室：工學院二館 317A 室</li>
                     </ul>
                 </div>
-                
+
+                <div class="footer-section">
+                    <h4>位置</h4>
+                    <ul>
+                        <li>機械工程學系</li>
+                        <li>國立中正大學</li>
+                        <li>621301 嘉義縣民雄鄉大學路一段</li>
+                        <li><a href="zh.html#visit">查看地圖 →</a></li>
+                    </ul>
+                </div>
+
                 <div class="footer-section">
                     <h4>快速連結</h4>
                     <ul>
                         <li><a href="research-zh.html">研究計畫</a></li>
                         <li><a href="team-zh.html">團隊成員</a></li>
-                        <li><a href="publications-zh.html">論文發表</a></li>
-                        <li><a href="https://deptime.ccu.edu.tw/?Lang=en">系所網站</a></li>
-                        <li><a href="https://www.ccu.edu.tw/?Lang=en">學校網站</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-section">
-                    <h4>CAE/CFD 求職網站－國際</h4>
-                    <ul>
-                        <li><a href="https://www.indeed.com/jobs?q=cfd+engineer&l=">Indeed</a></li>
-                        <li><a href="https://www.linkedin.com/jobs/search?keywords=Computational%20Fluid%20Dynamics%20%28CFD%29">LinkedIn</a></li>
-                        <li><a href="https://www.glassdoor.com/Job/cfd-jobs-SRCH_KE0,3.htm">Glassdoor</a></li>
-                        <li><a href="https://www.cfd-online.com/Jobs/">CFD-Online</a></li>
-                        <li><a href="https://www.google.com/search?q=CFD+jobs+mechanical">Google Jobs</a></li>
+                        <li><a href="team-zh.html#join">加入我們</a></li>
+                        <li><a href="activities-zh.html">活動</a></li>
+                        <li><a href="calendar-zh.html">行事曆</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-section">
-                    <h4>CAE/CFD 求職網站－台灣／中國</h4>
+                    <h4>學校</h4>
                     <ul>
-                        <li><a href="https://www.104.com.tw/jobs/search/?keyword=%E7%86%B1%E6%B5%81%20CFD">104 人力銀行</a></li>
-                        <li><a href="https://www.1111.com.tw/job-bank/job-index.asp?ks=%e7%86%b1%e6%b5%81%20cfd">1111 人力銀行</a></li>
-                        <li><a href="https://www.glassdoor.com/Job/china-cfd-jobs-SRCH_IL.0,5_IN48_KO6,9.htm">Glassdoor China</a></li>
-                        <li><a href="https://www.linkedin.com/jobs/search?keywords=%28CFD%29&location=Taipei%2C%20Taiwan">LinkedIn Taiwan</a></li>
-                        <li><a href="https://tw.indeed.com/jobs?q=+CFD&l=">Indeed Taiwan</a></li>
-                        <li><a href="https://www.careerjet.com.tw/cfd-engineer-jobs.html">CareerJet Taiwan</a></li>
+                        <li><a href="https://deptime.ccu.edu.tw/?Lang=en">系所網站</a></li>
+                        <li><a href="https://www.ccu.edu.tw/?Lang=en">學校網站</a></li>
                     </ul>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
                 <p>© 2026 國立中正大學 熱工程與計算實驗室。版權所有。</p>
             </div>

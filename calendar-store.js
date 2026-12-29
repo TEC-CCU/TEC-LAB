@@ -1,7 +1,7 @@
 // Login and storage for the lab calendar (Google Firebase).
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, orderBy, limit } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 export function createStore() {
@@ -10,6 +10,7 @@ export function createStore() {
     const auth = getAuth(app);
     const db = getFirestore(app);
     const events = collection(db, "events");
+    const activities = collection(db, "activities");
 
     return {
         // Calls back with null (logged out) or { uid, email, approved, name, admin }.
@@ -36,6 +37,11 @@ export function createStore() {
             snap => cb(snap.docs.map(d => ({ id: d.id, ...d.data() }))), onError),
         add: data => addDoc(events, data),
         update: (id, data) => updateDoc(doc(events, id), data),
-        remove: id => deleteDoc(doc(events, id))
+        remove: id => deleteDoc(doc(events, id)),
+        // Activities page: newest first. Returns a stop function.
+        watchActivities: (count, cb, onError) => onSnapshot(query(activities, orderBy("date", "desc"), limit(count)),
+            snap => cb(snap.docs.map(d => ({ id: d.id, ...d.data() }))), onError),
+        addActivity: data => addDoc(activities, data),
+        removeActivity: id => deleteDoc(doc(activities, id))
     };
 }

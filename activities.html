@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activities - TEC Lab</title>
+    <link rel="alternate" hreflang="en" href="https://tec-ccu.github.io/TEC-LAB/activities.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://tec-ccu.github.io/TEC-LAB/activities-zh.html">
+    <meta name="description" content="Photos and stories from TEC Lab life: lab dinners, trips, conferences and celebrations at National Chung Cheng University.">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <style>
+        :root {
+            --primary-color: #0891b2;
+            --primary-hover: #0e7490;
+            --secondary-color: #f97316;
+            --background: #ffffff;
+            --surface: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            color: var(--text-primary);
+            background: var(--background);
+            line-height: 1.6;
+        }
+
+        nav {
+            background: var(--background);
+            border-bottom: 2px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .logo-img {
+            height: 52px;
+            width: auto;
+            vertical-align: middle;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+            color: white;
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+            word-break: break-word;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        /* ---------- Calendar ---------- */
+        [hidden] { display: none !important; }
+        .hero { padding: 2.5rem 1.5rem; }
+        .hero p { margin-bottom: 0; }
+        .cal { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+        .cal button, .cal select, dialog button, dialog input, dialog select { font: inherit; }
+        .cal button:focus-visible, .cal select:focus-visible, dialog :focus-visible { outline: 3px solid #f97316; outline-offset: 2px; }
+        .t-class   { --c: #1d4ed8; --soft: #eff6ff; }
+        .t-meeting { --c: #0e7490; --soft: #ecfeff; }
+        .t-lab     { --c: #15803d; --soft: #f0fdf4; }
+        .t-leave   { --c: #c2410c; --soft: #fff7ed; }
+        .t-other   { --c: #475569; --soft: #f1f5f9; }
+        .b { min-height: 40px; padding: 0.4rem 1rem; border-radius: 8px; border: 1px solid #cbd5e1; background: white; color: var(--text-primary); font-weight: 600; cursor: pointer; }
+        .b:hover { border-color: var(--primary-hover); }
+        .b:disabled { opacity: 0.6; cursor: default; }
+        .cal .b, dialog .b { font-weight: 600; }
+        .cal .b.b-main, dialog .b-main { background: #c2410c; border-color: #c2410c; color: white; font-weight: 700; }
+        .cal .b.b-main:hover, dialog .b-main:hover { background: #9a3412; }
+        .b-danger { color: #b91c1c; }
+        .wide { width: 100%; }
+        .notice { background: #fff7ed; border: 1px solid #fdba74; color: #7c2d12; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; }
+        .loginBar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; background: #fff7ed; border: 2px solid #f97316; border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+        .loginBar strong { display: block; font-size: 1.1rem; }
+        .loginBar p { color: #7c2d12; font-size: 0.95rem; }
+        .cal .loginBar .b { display: flex; align-items: center; gap: 0.6rem; min-height: 50px; padding: 0.5rem 1.75rem; font-size: 1.1rem; }
+        .board { border-radius: 16px; overflow: hidden; background: white; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12); }
+        .top { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; background: #0e7490; color: white; padding: 1rem 1.25rem; }
+        .top > div { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+        .top .b { background: transparent; border-color: rgba(255, 255, 255, 0.6); color: white; }
+        .cal .top .b-main { border-color: white; }
+        .top .b:hover { background: rgba(255, 255, 255, 0.18); }
+        .cal .top select { min-height: 44px; padding: 0.25rem 0.5rem; border: 0; border-radius: 8px; background: white; color: #0e4f61; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+        .types { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 0.85rem 1rem 0; }
+        .type { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 36px; padding: 0.2rem 0.85rem; border-radius: 99px; border: 1px solid var(--c); background: var(--soft); color: var(--c); font-weight: 600; cursor: pointer; }
+        .cal .type { font-size: 0.85rem; }
+        .type[aria-pressed="false"] { background: white; border-color: #cbd5e1; color: #64748b; text-decoration: line-through; }
+        .type[aria-pressed="false"] .dot { background: #cbd5e1; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
+        .layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 1.5rem; align-items: start; }
+        .week, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 0 1rem; }
+        .grid { padding-bottom: 1rem; }
+        .week span { text-align: center; font-size: 0.9rem; font-weight: 700; color: #0e7490; padding: 0.75rem 0 0.4rem; }
+        .week span:first-child, .week span:last-child { color: #c2410c; }
+        .day { display: flex; flex-direction: column; gap: 4px; min-height: 108px; padding: 6px; text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; cursor: pointer; overflow: hidden; color: var(--text-primary); }
+        .day.weekend { background: #fff7ed; border-color: #fde4cc; }
+        .day.out { background: white; border-color: #f1f5f9; }
+        .day.out .num { color: #64748b; font-weight: 400; }
+        .day.out .chip { opacity: 0.75; }
+        .day:hover { border-color: #0e7490; box-shadow: 0 2px 8px rgba(14, 116, 144, 0.2); }
+        .day.today { background: #ecfeff; border-color: #0e7490; }
+        .day.sel { border-color: #0e7490; box-shadow: 0 0 0 2px #0e7490; }
+        .num { font-size: 0.95rem; font-weight: 700; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; flex-shrink: 0; }
+        .today .num { background: #0e7490; color: white !important; border-radius: 50%; }
+        .chip { font-size: 0.75rem; font-weight: 600; line-height: 1.35; padding: 2px 6px; border-radius: 5px; max-height: calc(2.7em + 4px); overflow: hidden; overflow-wrap: anywhere; flex-shrink: 0; background: var(--c); color: white; }
+        .more { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); padding-left: 6px; }
+        .side { display: grid; gap: 1.25rem; }
+        .card { background: white; border-radius: 16px; padding: 1.25rem; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12); }
+        .card h2 { font-size: 1.1rem; line-height: 1.4; margin-bottom: 0.75rem; }
+        .newBox { border: 2px solid #f97316; }
+        .badge { display: inline-block; min-width: 1.6rem; padding: 0 0.4rem; border-radius: 99px; background: #c2410c; color: white; text-align: center; font-size: 0.9rem; }
+        .item { background: var(--soft); border-radius: 10px; padding: 0.75rem; margin-bottom: 0.6rem; overflow-wrap: anywhere; }
+        .item strong { display: block; }
+        .item p { font-size: 0.9rem; color: var(--text-secondary); }
+        .item .tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 1px 8px; border-radius: 4px; background: var(--c); color: white; margin-bottom: 0.25rem; }
+        .item .b { min-height: 36px; padding: 0.2rem 0.75rem; font-size: 0.85rem; margin: 0.5rem 0.4rem 0 0; }
+        .row { display: flex; gap: 0.7rem; align-items: baseline; width: 100%; padding: 0.55rem 0.5rem; border: 0; border-radius: 8px; background: transparent; text-align: left; color: var(--text-primary); cursor: pointer; }
+        .row:hover { background: #f1f5f9; }
+        .rowText { min-width: 0; overflow-wrap: anywhere; }
+        .rowText strong { display: block; font-size: 0.95rem; line-height: 1.35; }
+        .rowText span { font-size: 0.85rem; color: var(--text-secondary); }
+        .muted { color: var(--text-secondary); font-size: 0.9rem; }
+        .dayList .wide { margin-top: 0.6rem; }
+        dialog { margin: auto; width: min(30rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; border: 0; border-radius: 16px; padding: 1.5rem; color: var(--text-primary); }
+        dialog::backdrop { background: rgba(15, 23, 42, 0.5); }
+        dialog h3 { font-size: 1.25rem; margin-bottom: 1rem; }
+        .f { display: block; margin-bottom: 0.9rem; font-weight: 600; font-size: 0.9rem; }
+        .f input, .f select { display: block; width: 100%; margin-top: 0.25rem; padding: 0.55rem 0.7rem; border: 1px solid #94a3b8; border-radius: 8px; background: white; color: var(--text-primary); font-weight: 400; font-size: 1rem; }
+        .ck { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.9rem; font-size: 0.95rem; }
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+        .err { color: #b91c1c; font-size: 0.9rem; margin: 0.5rem 0; }
+        .acts { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem; }
+
+        @media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 768px) {
+            .hero { padding: 1.5rem 1rem; }
+            .hero h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+            .hero p { font-size: 1rem; }
+            .nav-links { gap: 0.75rem; font-size: 0.85rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .cal { padding: 1rem 0.75rem 2rem; }
+            .loginBar .b { width: 100%; justify-content: center; }
+            .top { padding: 0.75rem; }
+            .top > div { gap: 0.35rem; }
+            .top .b { padding: 0.4rem 0.6rem; }
+            .cal .top select { font-size: 1rem; padding: 0.25rem 0.15rem; }
+            .week, .grid { gap: 4px; padding-inline: 0.5rem; }
+            .day { min-height: 58px; align-items: center; gap: 3px; padding: 3px 2px; border-radius: 8px; }
+            .chip { font-size: 0; width: 75%; height: 6px; padding: 0; }
+            .more { font-size: 0.7rem; padding: 0; line-height: 1; }
+        }
+        .acts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1.5rem; }
+        .act { display: flex; flex-direction: column; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12); }
+        .cal .act .pic { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; padding: 0; background: #e2e8f0; cursor: pointer; }
+        .act .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .act .count { position: absolute; right: 0.6rem; bottom: 0.6rem; background: rgba(15, 23, 42, 0.8); color: white; border-radius: 99px; padding: 0.1rem 0.7rem; font-size: 0.85rem; }
+        .act .body { padding: 1.25rem; overflow-wrap: anywhere; }
+        .act .date { color: var(--primary-hover); font-weight: 600; font-size: 0.9rem; }
+        .act h2 { font-size: 1.2rem; line-height: 1.35; margin: 0.2rem 0 0.4rem; }
+        .act .text { color: var(--text-secondary); white-space: pre-line; }
+        .act .by { margin-top: 0.6rem; }
+        .act .b { margin-top: 0.75rem; }
+        .empty { text-align: center; background: var(--surface); border: 2px dashed #cbd5e1; border-radius: 16px; padding: 3.5rem 1.5rem; color: var(--text-secondary); }
+        .empty strong { display: block; font-size: 1.25rem; color: var(--text-primary); }
+        .memberBar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: flex-end; margin-bottom: 1.25rem; }
+        #view { width: min(1100px, calc(100vw - 2rem)); padding: 1rem; }
+        #view img { display: block; width: 100%; max-height: calc(100dvh - 9rem); object-fit: contain; }
+        #view .acts { justify-content: space-between; align-items: center; }
+        .f textarea { display: block; width: 100%; min-height: 6rem; margin-top: 0.25rem; padding: 0.55rem 0.7rem; border: 1px solid #94a3b8; border-radius: 8px; font: inherit; font-weight: 400; font-size: 1rem; }
+        .logo { white-space: nowrap; }
+        @media (max-width: 768px) { .logo-img { height: 44px; } }
+    </style>
+    <link rel="stylesheet" href="wide.css?v=1">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo"><img src="tec-logo.png" alt="TEC Logo" class="logo-img">TEC Lab</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="publications.html">Publications</a></li>
+                <li><a href="activities.html">Activities</a></li>
+                <li><a href="calendar.html">Calendar</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="activities-zh.html" lang="zh-Hant">中文</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Lab Activities</h1>
+        <p>Lab dinners, trips, conferences and celebrations</p>
+    </section>
+
+    <main class="cal">
+        <div id="notice" class="notice" role="status" hidden></div>
+        <div class="memberBar" id="memberBar" hidden>
+            <span id="who"></span>
+            <button type="button" class="b b-main" id="add" hidden>Add activity</button>
+            <button type="button" class="b" id="logout">Log out</button>
+        </div>
+        <div class="acts-grid" id="list"></div>
+        <div class="empty" id="empty" hidden><strong>Activity photos are coming soon</strong>Lab dinners, trips and other events will appear here.</div>
+        <p style="text-align:center;margin-top:1.5rem"><button type="button" class="b" id="more" hidden>Show older activities</button></p>
+        <div style="margin-top:2.5rem">
+        <section class="loginBar" id="loginBar" hidden>
+            <div>
+                <strong>Are you a lab member?</strong>
+                <p>Log in with your Google account to add photos.</p>
+            </div>
+            <button type="button" class="b b-main" id="login">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+                Member login
+            </button>
+        </section>
+        </div>
+    </main>
+
+    <dialog id="dlg" aria-labelledby="dlgTitle">
+        <form id="form" novalidate>
+            <h3 id="dlgTitle">Add activity</h3>
+            <label class="f">Title <input name="title" maxlength="80" autocomplete="off"></label>
+            <label class="f">Date <input type="date" name="date"></label>
+            <label class="f">Description (optional) <textarea name="text" maxlength="600"></textarea></label>
+            <label class="f">Photos (1 to 4) <input type="file" name="photos" accept="image/*" multiple></label>
+            <p class="muted">Everyone on the internet can see this. Please post only photos that the people in them agree to share.</p>
+            <p class="err" id="err" role="alert"></p>
+            <div class="acts">
+                <button type="button" class="b" id="cancel">Cancel</button>
+                <button type="submit" class="b b-main" id="save">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="view" aria-label="Photo">
+        <img id="big" alt="">
+        <div class="acts">
+            <button type="button" class="b" id="vPrev" aria-label="Previous photo">←</button>
+            <span id="vCount"></span>
+            <button type="button" class="b" id="vNext" aria-label="Next photo">→</button>
+            <button type="button" class="b b-main" id="vClose">Close</button>
+        </div>
+    </dialog>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>Email: <a href="mailto:anurag@ccu.edu.tw">anurag@ccu.edu.tw</a></li>
+                        <li>Phone: (05) 272-0411 ext. 33317</li>
+                        <li>Office: 525, College of Engineering II</li>
+                        <li>Lab: Room 317A, College of Engineering II</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Find Us</h4>
+                    <ul>
+                        <li>Department of Mechanical Engineering</li>
+                        <li>National Chung Cheng University</li>
+                        <li>Minxiong Township, Chiayi County 621301</li>
+                        <li><a href="index.html#visit">See the map →</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="research.html">Research Projects</a></li>
+                        <li><a href="team.html">Meet Our Team</a></li>
+                        <li><a href="team.html#join">Join Us</a></li>
+                        <li><a href="activities.html">Activities</a></li>
+                        <li><a href="calendar.html">Calendar</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>University</h4>
+                    <ul>
+                        <li><a href="https://deptime.ccu.edu.tw/?Lang=en">Department Website</a></li>
+                        <li><a href="https://www.ccu.edu.tw/?Lang=en">University Website</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Thermal Engineering and Computing Lab, National Chung Cheng University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="activities.js?v=1"></script>
+</body>
+</html>

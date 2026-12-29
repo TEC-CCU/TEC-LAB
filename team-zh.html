@@ -328,6 +328,7 @@
         .logo { white-space: nowrap; }
         @media (max-width: 768px) { .logo-img { height: 44px; } }
     </style>
+    <link rel="stylesheet" href="wide.css?v=1">
 </head>
 <body>
     <nav>
@@ -338,6 +339,7 @@
                 <li><a href="research-zh.html">研究</a></li>
                 <li><a href="team-zh.html">團隊</a></li>
                 <li><a href="publications-zh.html">論文發表</a></li>
+                <li><a href="activities-zh.html">活動</a></li>
                 <li><a href="calendar-zh.html">行事曆</a></li>
                 <li><a href="zh.html#contact">聯絡資訊</a></li>
                 <li><a href="team.html" lang="en">English</a></li>
@@ -391,6 +393,7 @@
             <div class="pi-section">
                 <h2 style="text-align:center;font-size:2rem;margin-bottom:2rem;color:var(--text-primary)">碩士生</h2>
                 
+                <div class="students">
                 <!-- Vishal's Profile -->
                 <div class="pi-container">
                     <img src="vishal.jpg" alt="Vishal Dnyaneshwar Kekan" style="width:180px;height:180px;border-radius:50%;object-fit:cover;border:4px solid var(--primary-color);flex-shrink:0">
@@ -412,7 +415,7 @@
                 </div>
 
                 <!-- Cheng's Profile -->
-                <div class="pi-container" style="margin-top: 4rem; padding-top: 4rem; border-top: 1px solid var(--border);">
+                <div class="pi-container">
                     <img src="Cheng.jpg" alt="Cheng-Hsing Cheng" style="width:180px;height:180px;border-radius:50%;object-fit:cover;border:4px solid var(--primary-color);flex-shrink:0">
                     <div class="pi-bio">
                         <h3 style="font-size:1.5rem;margin-bottom:0.5rem;color:var(--text-primary)">鄭建興 (Cheng-Hsing Cheng)</h3>
@@ -429,6 +432,7 @@
                             <strong>電子郵件：</strong> <a href="mailto:g15420107@ccu.edu.tw" style="color:var(--primary-color);text-decoration:none">g15420107@ccu.edu.tw</a>
                         </p>
                     </div>
+                </div>
                 </div>
             </div>
 
@@ -458,7 +462,7 @@
                     <li>電動車電池熱管理</li>
                     <li>人工智慧與機器學習在熱工程的應用</li>
                 </ul>
-                <p style="margin-top:2rem;font-weight:600">我們提供：</p>
+                <p style="font-weight:600">我們提供：</p>
                 <ul>
                     <li>業界常用軟體（ANSYS、COMSOL、OpenFOAM）的實作經驗</li>
                     <li>在高影響力期刊發表論文的機會</li>
@@ -470,13 +474,13 @@
             </div>
 
             <!-- Guidelines for Prospective Students -->
-            <div style="background:var(--surface);border-radius:12px;padding:2.5rem;margin-top:3rem;border:2px solid var(--border)">
+            <div class="guide" style="background:var(--surface);border-radius:12px;padding:2.5rem;border:2px solid var(--border)">
                 <h2 style="color:var(--primary-color);font-size:2rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem">
                     📋 申請學生須知
                 </h2>
                 <p style="color:var(--text-secondary);margin-bottom:2rem">給有意加入研究團隊的學生的重要資訊</p>
                 
-                <div style="display:grid;gap:1.5rem">
+                <div class="students">
                     <div style="background:white;padding:1.5rem;border-radius:8px;border-left:4px solid var(--primary-color)">
                         <h3 style="color:var(--text-primary);font-size:1.2rem;margin-bottom:0.5rem">📧 申請方式</h3>
                         <p style="color:var(--text-secondary);line-height:1.6">
@@ -523,6 +527,26 @@
                     </div>
                 </div>
             </div>
+            <div class="pi-section">
+                <h2 style="text-align:center;font-size:1.5rem;margin-bottom:1.5rem">學生資源</h2>
+                <div class="students">
+                    <div class="resource"><h3 style="font-size:1.1rem;margin-bottom:0.5rem;color:var(--primary-hover)">CAE/CFD 求職網站－國際</h3><ul style="padding-left:1.25rem">
+                        <li><a href="https://www.indeed.com/jobs?q=cfd+engineer&l=">Indeed</a></li>
+                        <li><a href="https://www.linkedin.com/jobs/search?keywords=Computational%20Fluid%20Dynamics%20%28CFD%29">LinkedIn</a></li>
+                        <li><a href="https://www.glassdoor.com/Job/cfd-jobs-SRCH_KE0,3.htm">Glassdoor</a></li>
+                        <li><a href="https://www.cfd-online.com/Jobs/">CFD-Online</a></li>
+                        <li><a href="https://www.google.com/search?q=CFD+jobs+mechanical">Google Jobs</a></li>
+                    </ul></div>
+                    <div class="resource"><h3 style="font-size:1.1rem;margin-bottom:0.5rem;color:var(--primary-hover)">CAE/CFD 求職網站－台灣／中國</h3><ul style="padding-left:1.25rem">
+                        <li><a href="https://www.104.com.tw/jobs/search/?keyword=%E7%86%B1%E6%B5%81%20CFD">104 人力銀行</a></li>
+                        <li><a href="https://www.1111.com.tw/job-bank/job-index.asp?ks=%e7%86%b1%e6%b5%81%20cfd">1111 人力銀行</a></li>
+                        <li><a href="https://www.glassdoor.com/Job/china-cfd-jobs-SRCH_IL.0,5_IN48_KO6,9.htm">Glassdoor China</a></li>
+                        <li><a href="https://www.linkedin.com/jobs/search?keywords=%28CFD%29&location=Taipei%2C%20Taiwan">LinkedIn Taiwan</a></li>
+                        <li><a href="https://tw.indeed.com/jobs?q=+CFD&l=">Indeed Taiwan</a></li>
+                        <li><a href="https://www.careerjet.com.tw/cfd-engineer-jobs.html">CareerJet Taiwan</a></li>
+                    </ul></div>
+                </div>
+            </div>
         </div>
 
         <!-- ========================================== -->
@@ -531,7 +555,7 @@
         <div id="LabPolicies" class="tab-content">
             
             <!-- Research Philosophy & General Guidelines -->
-            <div style="max-width:900px;margin:0 auto;background:var(--surface);padding:2.5rem;border-radius:12px;border:2px solid var(--border)">
+            <div class="policy" style="max-width:900px;margin:0 auto;background:var(--surface);padding:2.5rem;border-radius:12px;border:2px solid var(--border)">
                 <h2 style="text-align:center;font-size:2rem;margin-bottom:0.5rem;color:var(--text-primary);border-bottom:3px solid var(--primary-color);display:inline-block;padding-bottom:0.5rem">實驗室規範與期望</h2>
                 
                 <div style="margin-top: 2rem; margin-bottom:2.5rem">
@@ -631,50 +655,43 @@
                 <div class="footer-section">
                     <h4>聯絡資訊</h4>
                     <ul>
-                        <li>機械工程學系</li>
-                        <li>國立中正大學</li>
                         <li>電子郵件： <a href="mailto:anurag@ccu.edu.tw">anurag@ccu.edu.tw</a></li>
                         <li>電話：(05) 272-0411 分機 33317</li>
                         <li>研究室：工學院二館 525 室</li>
-                        <li>621301 嘉義縣民雄鄉大學路一段</li>
+                        <li>實驗室：工學院二館 317A 室</li>
                     </ul>
                 </div>
-                
+
+                <div class="footer-section">
+                    <h4>位置</h4>
+                    <ul>
+                        <li>機械工程學系</li>
+                        <li>國立中正大學</li>
+                        <li>621301 嘉義縣民雄鄉大學路一段</li>
+                        <li><a href="zh.html#visit">查看地圖 →</a></li>
+                    </ul>
+                </div>
+
                 <div class="footer-section">
                     <h4>快速連結</h4>
                     <ul>
                         <li><a href="research-zh.html">研究計畫</a></li>
                         <li><a href="team-zh.html">團隊成員</a></li>
-                        <li><a href="publications-zh.html">論文發表</a></li>
-                        <li><a href="https://deptime.ccu.edu.tw/?Lang=en">系所網站</a></li>
-                        <li><a href="https://www.ccu.edu.tw/?Lang=en">學校網站</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-section">
-                    <h4>CAE/CFD 求職網站－國際</h4>
-                    <ul>
-                        <li><a href="https://www.indeed.com/jobs?q=cfd+engineer&l=">Indeed</a></li>
-                        <li><a href="https://www.linkedin.com/jobs/search?keywords=Computational%20Fluid%20Dynamics%20%28CFD%29">LinkedIn</a></li>
-                        <li><a href="https://www.glassdoor.com/Job/cfd-jobs-SRCH_KE0,3.htm">Glassdoor</a></li>
-                        <li><a href="https://www.cfd-online.com/Jobs/">CFD-Online</a></li>
-                        <li><a href="https://www.google.com/search?q=CFD+jobs+mechanical">Google Jobs</a></li>
+                        <li><a href="team-zh.html#join">加入我們</a></li>
+                        <li><a href="activities-zh.html">活動</a></li>
+                        <li><a href="calendar-zh.html">行事曆</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-section">
-                    <h4>CAE/CFD 求職網站－台灣／中國</h4>
+                    <h4>學校</h4>
                     <ul>
-                        <li><a href="https://www.104.com.tw/jobs/search/?keyword=%E7%86%B1%E6%B5%81%20CFD">104 人力銀行</a></li>
-                        <li><a href="https://www.1111.com.tw/job-bank/job-index.asp?ks=%e7%86%b1%e6%b5%81%20cfd">1111 人力銀行</a></li>
-                        <li><a href="https://www.glassdoor.com/Job/china-cfd-jobs-SRCH_IL.0,5_IN48_KO6,9.htm">Glassdoor China</a></li>
-                        <li><a href="https://www.linkedin.com/jobs/search?keywords=%28CFD%29&location=Taipei%2C%20Taiwan">LinkedIn Taiwan</a></li>
-                        <li><a href="https://tw.indeed.com/jobs?q=+CFD&l=">Indeed Taiwan</a></li>
-                        <li><a href="https://www.careerjet.com.tw/cfd-engineer-jobs.html">CareerJet Taiwan</a></li>
+                        <li><a href="https://deptime.ccu.edu.tw/?Lang=en">系所網站</a></li>
+                        <li><a href="https://www.ccu.edu.tw/?Lang=en">學校網站</a></li>
                     </ul>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
                 <p>© 2026 國立中正大學 熱工程與計算實驗室。版權所有。</p>
             </div>
@@ -702,6 +719,16 @@
             document.getElementById(tabName).classList.add("active");
             evt.currentTarget.className += " active";
         }
+
+        // Links such as team.html#join open that tab.
+        function openFromLink() {
+            if (location.hash === "#join") document.querySelectorAll(".tab-btn")[1].click();
+        }
+        openFromLink();
+        document.querySelectorAll('a[href$="#join"]').forEach(function (a) {
+            a.addEventListener("click", function () { location.hash = "#join"; openFromLink(); window.scrollTo(0, 0); });
+        });
+        window.addEventListener("hashchange", openFromLink);
     </script>
 </body>
 </html>
