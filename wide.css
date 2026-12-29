@@ -5,9 +5,9 @@
 .nav-container { padding: 0 1.5rem; }
 .container { padding-inline: 1.5rem; }
 footer { padding-inline: 0 !important; }
-.footer-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)) !important; gap: 2rem !important; }
+.footer-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)) !important; gap: 2rem !important; }
 .footer-section h5 { font-size: 0.95rem; margin-bottom: 0.5rem; color: #cbd5e1; }
-.job-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1.5rem; }
+.job-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 1.5rem; }
 @media (min-width: 640px) { .footer-jobs { grid-column: span 2; } }
 .logo-img { height: 3.25rem; }
 .hero-logo { max-width: 12.5rem; width: 12.5rem; }

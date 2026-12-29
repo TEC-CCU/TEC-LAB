@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出勤 - TEC Lab</title>
+    <link rel="alternate" hreflang="en" href="https://tec-ccu.github.io/TEC-LAB/attendance.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://tec-ccu.github.io/TEC-LAB/attendance-zh.html">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="TEC Lab 成員出勤頁面。">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <style>
+        :root {
+            --primary-color: #0891b2;
+            --primary-hover: #0e7490;
+            --secondary-color: #f97316;
+            --background: #ffffff;
+            --surface: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            color: var(--text-primary);
+            background: var(--background);
+            line-height: 1.6;
+        }
+
+        nav {
+            background: var(--background);
+            border-bottom: 2px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .logo-img {
+            height: 52px;
+            width: auto;
+            vertical-align: middle;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+            color: white;
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+            word-break: break-word;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        /* ---------- Calendar ---------- */
+        [hidden] { display: none !important; }
+        .hero { padding: 2.5rem 1.5rem; }
+        .hero p { margin-bottom: 0; }
+        .cal { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+        .cal button, .cal select, dialog button, dialog input, dialog select { font: inherit; }
+        .cal button:focus-visible, .cal select:focus-visible, dialog :focus-visible { outline: 3px solid #f97316; outline-offset: 2px; }
+        .t-class   { --c: #1d4ed8; --soft: #eff6ff; }
+        .t-meeting { --c: #0e7490; --soft: #ecfeff; }
+        .t-lab     { --c: #15803d; --soft: #f0fdf4; }
+        .t-leave   { --c: #c2410c; --soft: #fff7ed; }
+        .t-other   { --c: #475569; --soft: #f1f5f9; }
+        .b { min-height: 40px; padding: 0.4rem 1rem; border-radius: 8px; border: 1px solid #cbd5e1; background: white; color: var(--text-primary); font-weight: 600; cursor: pointer; }
+        .b:hover { border-color: var(--primary-hover); }
+        .b:disabled { opacity: 0.6; cursor: default; }
+        .cal .b, dialog .b { font-weight: 600; }
+        .cal .b.b-main, dialog .b-main { background: #c2410c; border-color: #c2410c; color: white; font-weight: 700; }
+        .cal .b.b-main:hover, dialog .b-main:hover { background: #9a3412; }
+        .b-danger { color: #b91c1c; }
+        .wide { width: 100%; }
+        .notice { background: #fff7ed; border: 1px solid #fdba74; color: #7c2d12; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; }
+        .loginBar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; background: #fff7ed; border: 2px solid #f97316; border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+        .loginBar strong { display: block; font-size: 1.1rem; }
+        .loginBar p { color: #7c2d12; font-size: 0.95rem; }
+        .cal .loginBar .b { display: flex; align-items: center; gap: 0.6rem; min-height: 50px; padding: 0.5rem 1.75rem; font-size: 1.1rem; }
+        .board { border-radius: 16px; overflow: hidden; background: white; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12); }
+        .top { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; background: #0e7490; color: white; padding: 1rem 1.25rem; }
+        .top > div { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+        .top .b { background: transparent; border-color: rgba(255, 255, 255, 0.6); color: white; }
+        .cal .top .b-main { border-color: white; }
+        .top a.b { display: inline-flex; align-items: center; text-decoration: none; }
+        .top .b:hover { background: rgba(255, 255, 255, 0.18); }
+        .cal .top select { min-height: 44px; padding: 0.25rem 0.5rem; border: 0; border-radius: 8px; background: white; color: #0e4f61; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+        .types { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 0.85rem 1rem 0; }
+        .type { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 36px; padding: 0.2rem 0.85rem; border-radius: 99px; border: 1px solid var(--c); background: var(--soft); color: var(--c); font-weight: 600; cursor: pointer; }
+        .cal .type { font-size: 0.85rem; }
+        .type[aria-pressed="false"] { background: white; border-color: #cbd5e1; color: #64748b; text-decoration: line-through; }
+        .type[aria-pressed="false"] .dot { background: #cbd5e1; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
+        .layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 1.5rem; align-items: start; }
+        .week, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 0 1rem; }
+        .grid { padding-bottom: 1rem; }
+        .week span { text-align: center; font-size: 0.9rem; font-weight: 700; color: #0e7490; padding: 0.75rem 0 0.4rem; }
+        .week span:first-child, .week span:last-child { color: #c2410c; }
+        .day { display: flex; flex-direction: column; gap: 4px; min-height: 108px; padding: 6px; text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; cursor: pointer; overflow: hidden; color: var(--text-primary); }
+        .day.weekend { background: #fff7ed; border-color: #fde4cc; }
+        .day.out { background: white; border-color: #f1f5f9; }
+        .day.out .num { color: #64748b; font-weight: 400; }
+        .day.out .chip { opacity: 0.75; }
+        .day:hover { border-color: #0e7490; box-shadow: 0 2px 8px rgba(14, 116, 144, 0.2); }
+        .day.today { background: #ecfeff; border-color: #0e7490; }
+        .day.sel { border-color: #0e7490; box-shadow: 0 0 0 2px #0e7490; }
+        .num { font-size: 0.95rem; font-weight: 700; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; flex-shrink: 0; }
+        .today .num { background: #0e7490; color: white !important; border-radius: 50%; }
+        .chip { font-size: 0.75rem; font-weight: 600; line-height: 1.35; padding: 2px 6px; border-radius: 5px; max-height: calc(2.7em + 4px); overflow: hidden; overflow-wrap: anywhere; flex-shrink: 0; background: var(--c); color: white; }
+        .more { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); padding-left: 6px; }
+        .side { display: grid; gap: 1.25rem; }
+        .card { background: white; border-radius: 16px; padding: 1.25rem; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12); }
+        .card h2 { font-size: 1.1rem; line-height: 1.4; margin-bottom: 0.75rem; }
+        .newBox { border: 2px solid #f97316; }
+        .badge { display: inline-block; min-width: 1.6rem; padding: 0 0.4rem; border-radius: 99px; background: #c2410c; color: white; text-align: center; font-size: 0.9rem; }
+        .item { background: var(--soft); border-radius: 10px; padding: 0.75rem; margin-bottom: 0.6rem; overflow-wrap: anywhere; }
+        .item strong { display: block; }
+        .item p { font-size: 0.9rem; color: var(--text-secondary); }
+        .item .tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 1px 8px; border-radius: 4px; background: var(--c); color: white; margin-bottom: 0.25rem; }
+        .item .b { min-height: 36px; padding: 0.2rem 0.75rem; font-size: 0.85rem; margin: 0.5rem 0.4rem 0 0; }
+        .row { display: flex; gap: 0.7rem; align-items: baseline; width: 100%; padding: 0.55rem 0.5rem; border: 0; border-radius: 8px; background: transparent; text-align: left; color: var(--text-primary); cursor: pointer; }
+        .row:hover { background: #f1f5f9; }
+        .rowText { min-width: 0; overflow-wrap: anywhere; }
+        .rowText strong { display: block; font-size: 0.95rem; line-height: 1.35; }
+        .rowText span { font-size: 0.85rem; color: var(--text-secondary); }
+        .muted { color: var(--text-secondary); font-size: 0.9rem; }
+        .dayList .wide { margin-top: 0.6rem; }
+        dialog { margin: auto; width: min(30rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; border: 0; border-radius: 16px; padding: 1.5rem; color: var(--text-primary); }
+        dialog::backdrop { background: rgba(15, 23, 42, 0.5); }
+        dialog h3 { font-size: 1.25rem; margin-bottom: 1rem; }
+        .f { display: block; margin-bottom: 0.9rem; font-weight: 600; font-size: 0.9rem; }
+        .f input, .f select { display: block; width: 100%; margin-top: 0.25rem; padding: 0.55rem 0.7rem; border: 1px solid #94a3b8; border-radius: 8px; background: white; color: var(--text-primary); font-weight: 400; font-size: 1rem; }
+        .ck { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.9rem; font-size: 0.95rem; }
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+        .err { color: #b91c1c; font-size: 0.9rem; margin: 0.5rem 0; }
+        .acts { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem; }
+
+        @media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 768px) {
+            .hero { padding: 1.5rem 1rem; }
+            .hero h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+            .hero p { font-size: 1rem; }
+            .nav-links { gap: 0.75rem; font-size: 0.85rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .cal { padding: 1rem 0.75rem 2rem; }
+            .loginBar .b { width: 100%; justify-content: center; }
+            .top { padding: 0.75rem; }
+            .top > div { gap: 0.35rem; }
+            .top .b { padding: 0.4rem 0.6rem; }
+            .cal .top select { font-size: 1rem; padding: 0.25rem 0.15rem; }
+            .week, .grid { gap: 4px; padding-inline: 0.5rem; }
+            .day { min-height: 58px; align-items: center; gap: 3px; padding: 3px 2px; border-radius: 8px; }
+            .chip { font-size: 0; width: 75%; height: 6px; padding: 0; }
+            .more { font-size: 0.7rem; padding: 0; line-height: 1; }
+        }
+        .memberBar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: flex-end; margin-bottom: 1.25rem; }
+        #page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+        #page > * { min-width: 0; }
+        .now { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; border-left: 8px solid #94a3b8; }
+        .now.in { border-left-color: #15803d; background: #f0fdf4; }
+        .now h2 { font-size: 1.6rem; margin: 0; }
+        .cal .now .b { min-height: 64px; min-width: 13rem; font-size: 1.3rem; border-radius: 14px; }
+        .cal .now .b-main { background: #15803d; border-color: #15803d; }
+        .cal .now .b-main:hover { background: #166534; }
+        .cal .now.in .b-main { background: #b91c1c; border-color: #b91c1c; }
+        .cal .now.in .b-main:hover { background: #991b1b; }
+        .now .forgot { flex-basis: 100%; color: #9a3412; font-weight: 600; }
+        .head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+        .head h2 { margin: 0; }
+        .head > div { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+        .head select { min-height: 40px; padding: 0.25rem 0.5rem; border: 1px solid #cbd5e1; border-radius: 8px; background: white; }
+        .person { display: inline-block; background: #dcfce7; color: #14532d; font-weight: 600; border-radius: 99px; padding: 0.35rem 1rem; margin: 0 0.5rem 0.5rem 0; }
+        .missing { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; color: #9a3412; margin-top: 0.5rem; }
+        .scroll { overflow-x: auto; }
+        .scroll table { width: 100%; border-collapse: collapse; }
+        .scroll th, .scroll td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+        .scroll th { color: #0e7490; font-size: 0.9rem; }
+        .scroll .b { min-height: 34px; padding: 0.1rem 0.75rem; font-size: 0.85rem; }
+        .admin { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+        .admin > * { min-width: 0; }
+        .logo { white-space: nowrap; }
+        @media (max-width: 768px) { .logo-img { height: 44px; } }
+    </style>
+    <link rel="stylesheet" href="wide.css?v=3">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo"><img src="tec-logo.png" alt="TEC 標誌" class="logo-img">TEC Lab</div>
+            <ul class="nav-links">
+                <li><a href="zh.html">首頁</a></li>
+                <li><a href="research-zh.html">研究</a></li>
+                <li><a href="team-zh.html">團隊</a></li>
+                <li><a href="publications-zh.html">論文發表</a></li>
+                <li><a href="activities-zh.html">活動</a></li>
+                <li><a href="calendar-zh.html">行事曆</a></li>
+                <li><a href="zh.html#contact">聯絡資訊</a></li>
+                <li><a href="attendance.html" lang="en">English</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>實驗室出勤</h1>
+        <p>僅限實驗室成員</p>
+    </section>
+
+    <main class="cal">
+        <div id="notice" class="notice" role="status" hidden></div>
+        <section class="loginBar" id="loginBar" hidden>
+            <div>
+                <strong>您是實驗室成員嗎？</strong>
+                <p>請使用 Google 帳號登入後簽到。</p>
+            </div>
+            <button type="button" class="b b-main" id="login">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+                成員登入
+            </button>
+        </section>
+        <div class="memberBar" id="memberBar" hidden>
+            <span id="who"></span>
+            <button type="button" class="b" id="logout">登出</button>
+        </div>
+        <div id="page" hidden>
+            <section class="card now" id="now">
+                <div aria-live="polite">
+                    <h2 id="state"></h2>
+                    <p id="detail"></p>
+                </div>
+                <button type="button" class="b b-main" id="punch"></button>
+                <p class="forgot" id="forgot" hidden></p>
+            </section>
+            <section class="card">
+                <div class="head">
+                    <h2 id="monthTitle"></h2>
+                    <div>
+                        <button type="button" class="b" id="prev" aria-label="上個月">←</button>
+                        <button type="button" class="b" id="next" aria-label="下個月">→</button>
+                    </div>
+                </div>
+                <p id="mine"></p>
+                <div id="adminBox" class="admin" hidden>
+                    <div>
+                        <h2>目前在實驗室</h2>
+                        <div id="inside"></div>
+                        <div class="missing" id="missing" hidden></div>
+                    </div>
+                    <div>
+                        <h2>本月個人統計</h2>
+                        <div class="scroll"><table>
+                            <thead><tr><th>姓名</th><th>方案</th><th>天數</th><th>在實驗室時數</th><th>含上課時數</th><th>遲到</th></tr></thead>
+                            <tbody id="sum"></tbody>
+                        </table></div>
+                        <p class="muted" id="sumEmpty">本月沒有紀錄。</p>
+                    </div>
+                    <div class="head">
+                        <h2>所有紀錄</h2>
+                        <div>
+                            <select id="who2" aria-label="成員"></select>
+                            <button type="button" class="b" id="csv">下載 Excel 用檔案</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll"><table>
+                    <thead><tr><th>日期</th><th id="nameHead">姓名</th><th>簽到</th><th>簽退</th><th>時數</th><th>備註</th><th id="editHead"></th></tr></thead>
+                    <tbody id="rows"></tbody>
+                </table></div>
+                <p class="muted" id="rowsEmpty">本月沒有紀錄。</p>
+            </section>
+            <p class="muted">所有時間皆為台灣時間。只有您和 Dr. Dahiya 可以看到您的紀錄。上課與請假資料來自實驗室行事曆。</p>
+        </div>
+    </main>
+
+    <dialog id="dlg" aria-labelledby="dlgTitle">
+        <form id="form" novalidate>
+            <h3 id="dlgTitle">更正紀錄</h3>
+            <p id="dlgName" style="margin-bottom:0.9rem"></p>
+            <label class="f">簽到 <input type="datetime-local" name="start"></label>
+            <label class="f">簽退（若仍在實驗室請留空） <input type="datetime-local" name="end"></label>
+            <p class="err" id="err" role="alert"></p>
+            <div class="acts">
+                <button type="button" class="b b-danger" id="del" style="margin-right:auto">刪除</button>
+                <button type="button" class="b" id="cancel">取消</button>
+                <button type="submit" class="b b-main">儲存</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>聯絡資訊</h4>
+                    <ul>
+                        <li>電子郵件： <a href="mailto:anurag@ccu.edu.tw">anurag@ccu.edu.tw</a></li>
+                        <li>電話：(05) 272-0411 分機 33317</li>
+                        <li>研究室：工學院二館 525 室</li>
+                        <li>實驗室：工學院二館 317A 室</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>位置</h4>
+                    <ul>
+                        <li>機械工程學系</li>
+                        <li>國立中正大學</li>
+                        <li>621301 嘉義縣民雄鄉大學路一段</li>
+                        <li><a href="zh.html#visit">查看地圖 →</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>快速連結</h4>
+                    <ul>
+                        <li><a href="research-zh.html">研究計畫</a></li>
+                        <li><a href="team-zh.html">團隊成員</a></li>
+                        <li><a href="team-zh.html#join">加入我們</a></li>
+                        <li><a href="activities-zh.html">活動</a></li>
+                        <li><a href="calendar-zh.html">行事曆</a></li>
+                        <li><a href="attendance-zh.html">出勤（成員）</a></li>
+                        <li><a href="https://deptime.ccu.edu.tw/?Lang=en">系所網站</a></li>
+                        <li><a href="https://www.ccu.edu.tw/?Lang=en">學校網站</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section footer-jobs">
+                    <h4>學生資源</h4>
+                    <div class="job-lists">
+                        <div>
+                            <h5>CAE/CFD 求職網站－國際</h5>
+                            <ul>
+                        <li><a href="https://www.indeed.com/jobs?q=cfd+engineer&l=">Indeed</a></li>
+                        <li><a href="https://www.linkedin.com/jobs/search?keywords=Computational%20Fluid%20Dynamics%20%28CFD%29">LinkedIn</a></li>
+                        <li><a href="https://www.glassdoor.com/Job/cfd-jobs-SRCH_KE0,3.htm">Glassdoor</a></li>
+                        <li><a href="https://www.cfd-online.com/Jobs/">CFD-Online</a></li>
+                        <li><a href="https://www.google.com/search?q=CFD+jobs+mechanical">Google Jobs</a></li>
+                    </ul>
+                        </div>
+                        <div>
+                            <h5>CAE/CFD 求職網站－台灣／中國</h5>
+                            <ul>
+                        <li><a href="https://www.104.com.tw/jobs/search/?keyword=%E7%86%B1%E6%B5%81%20CFD">104 人力銀行</a></li>
+                        <li><a href="https://www.1111.com.tw/job-bank/job-index.asp?ks=%e7%86%b1%e6%b5%81%20cfd">1111 人力銀行</a></li>
+                        <li><a href="https://www.glassdoor.com/Job/china-cfd-jobs-SRCH_IL.0,5_IN48_KO6,9.htm">Glassdoor China</a></li>
+                        <li><a href="https://www.linkedin.com/jobs/search?keywords=%28CFD%29&location=Taipei%2C%20Taiwan">LinkedIn Taiwan</a></li>
+                        <li><a href="https://tw.indeed.com/jobs?q=+CFD&l=">Indeed Taiwan</a></li>
+                        <li><a href="https://www.careerjet.com.tw/cfd-engineer-jobs.html">CareerJet Taiwan</a></li>
+                    </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 國立中正大學 熱工程與計算實驗室。版權所有。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="attendance.js?v=1"></script>
+</body>
+</html>

@@ -192,6 +192,7 @@
         .top > div { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
         .top .b { background: transparent; border-color: rgba(255, 255, 255, 0.6); color: white; }
         .cal .top .b-main { border-color: white; }
+        .top a.b { display: inline-flex; align-items: center; text-decoration: none; }
         .top .b:hover { background: rgba(255, 255, 255, 0.18); }
         .cal .top select { min-height: 44px; padding: 0.25rem 0.5rem; border: 0; border-radius: 8px; background: white; color: #0e4f61; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
         .types { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 0.85rem 1rem 0; }
@@ -265,7 +266,7 @@
         .logo { white-space: nowrap; }
         @media (max-width: 768px) { .logo-img { height: 44px; } }
     </style>
-    <link rel="stylesheet" href="wide.css?v=2">
+    <link rel="stylesheet" href="wide.css?v=3">
 </head>
 <body>
     <nav>
@@ -313,6 +314,7 @@
                     </div>
                     <div>
                         <span id="who"></span>
+                        <a class="b" id="attendance" href="attendance.html" hidden>Attendance</a>
                         <button type="button" class="b b-main" id="add" hidden>Add schedule</button>
                         <button type="button" class="b" id="logout" hidden>Log out</button>
                     </div>
@@ -404,6 +406,7 @@
                         <li><a href="team.html#join">Join Us</a></li>
                         <li><a href="activities.html">Activities</a></li>
                         <li><a href="calendar.html">Calendar</a></li>
+                        <li><a href="attendance.html">Attendance (members)</a></li>
                         <li><a href="https://deptime.ccu.edu.tw/?Lang=en">Department Website</a></li>
                         <li><a href="https://www.ccu.edu.tw/?Lang=en">University Website</a></li>
                     </ul>
@@ -443,6 +446,6 @@
         </div>
     </footer>
 
-    <script type="module" src="calendar.js?v=2"></script>
+    <script type="module" src="calendar.js?v=3"></script>
 </body>
 </html>

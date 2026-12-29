@@ -183,7 +183,7 @@ function renderTypes() {
 function renderUser() {
     $("loginBar").hidden = !!user;
     $("logout").hidden = !user;
-    $("add").hidden = !user?.approved;
+    $("add").hidden = $("attendance").hidden = !user?.approved;
     $("who").textContent = user?.approved ? t("Hello, ", "您好，") + user.name : "";
     if (user?.failed) notice(t("Could not check your membership. Please reload the page and try again.", "無法確認您的成員身分，請重新整理頁面後再試一次。"));
     else if (user && !user.approved) notice(user.email + t(" is not on the lab member list yet. Please ask Dr. Dahiya to add it.", " 尚未列入實驗室成員名單，請聯絡 Dr. Dahiya 新增。"));
