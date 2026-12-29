@@ -164,48 +164,77 @@
 
         /* ---------- Calendar ---------- */
         [hidden] { display: none !important; }
+        .hero { padding: 2.5rem 1.5rem; }
+        .hero p { margin-bottom: 0; }
         .cal { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
-        .cal button, .cal input, .cal select, dialog button, dialog input, dialog select { font: inherit; }
-        .cal button:focus-visible, dialog button:focus-visible, dialog input:focus-visible, dialog select:focus-visible {
-            outline: 3px solid var(--secondary-color); outline-offset: 2px;
-        }
-        .bar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
-        .bar > div { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-        .bar h2 { font-size: 1.5rem; min-width: 11rem; }
-        .b { padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid var(--border); background: white; color: var(--text-primary); font-weight: 600; cursor: pointer; }
-        .b:hover { border-color: var(--primary-color); }
-        .b-main { background: var(--primary-hover); border-color: var(--primary-hover); color: white; }
-        .b-danger { color: #b91c1c; }
+        .cal button, .cal select, dialog button, dialog input, dialog select { font: inherit; }
+        .cal button:focus-visible, .cal select:focus-visible, dialog :focus-visible { outline: 3px solid #f97316; outline-offset: 2px; }
+        .t-class   { --c: #1d4ed8; --soft: #eff6ff; }
+        .t-meeting { --c: #0e7490; --soft: #ecfeff; }
+        .t-lab     { --c: #15803d; --soft: #f0fdf4; }
+        .t-leave   { --c: #c2410c; --soft: #fff7ed; }
+        .t-other   { --c: #475569; --soft: #f1f5f9; }
+        .b { min-height: 40px; padding: 0.4rem 1rem; border-radius: 8px; border: 1px solid #cbd5e1; background: white; color: var(--text-primary); font-weight: 600; cursor: pointer; }
+        .b:hover { border-color: var(--primary-hover); }
         .b:disabled { opacity: 0.6; cursor: default; }
-        .who { color: var(--text-secondary); font-size: 0.95rem; }
-        .notice { background: #fff7ed; border: 1px solid #fdba74; color: #7c2d12; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 1rem; }
-        .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.5rem; align-items: start; }
-        .week, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
-        .week span { text-align: center; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); padding: 0.4rem 0; }
-        .grid { border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
-        .day { display: flex; flex-direction: column; gap: 3px; min-height: 104px; padding: 5px; text-align: left; background: white; border: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); cursor: pointer; overflow: hidden; color: var(--text-primary); }
-        .day:hover { background: var(--surface); }
-        .day.out { background: var(--surface); }
+        .cal .b, dialog .b { font-weight: 600; }
+        .cal .b.b-main, dialog .b-main { background: #c2410c; border-color: #c2410c; color: white; font-weight: 700; }
+        .cal .b.b-main:hover, dialog .b-main:hover { background: #9a3412; }
+        .b-danger { color: #b91c1c; }
+        .wide { width: 100%; }
+        .notice { background: #fff7ed; border: 1px solid #fdba74; color: #7c2d12; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; }
+        .loginBar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; background: #fff7ed; border: 2px solid #f97316; border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+        .loginBar strong { display: block; font-size: 1.1rem; }
+        .loginBar p { color: #7c2d12; font-size: 0.95rem; }
+        .cal .loginBar .b { display: flex; align-items: center; gap: 0.6rem; min-height: 50px; padding: 0.5rem 1.75rem; font-size: 1.1rem; }
+        .board { border-radius: 16px; overflow: hidden; background: white; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12); }
+        .top { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; background: #0e7490; color: white; padding: 1rem 1.25rem; }
+        .top > div { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+        .top .b { background: transparent; border-color: rgba(255, 255, 255, 0.6); color: white; }
+        .cal .top .b-main { border-color: white; }
+        .top .b:hover { background: rgba(255, 255, 255, 0.18); }
+        .cal .top select { min-height: 44px; padding: 0.25rem 0.5rem; border: 0; border-radius: 8px; background: white; color: #0e4f61; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+        .types { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 0.85rem 1rem 0; }
+        .type { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 36px; padding: 0.2rem 0.85rem; border-radius: 99px; border: 1px solid var(--c); background: var(--soft); color: var(--c); font-weight: 600; cursor: pointer; }
+        .cal .type { font-size: 0.85rem; }
+        .type[aria-pressed="false"] { background: white; border-color: #cbd5e1; color: #64748b; text-decoration: line-through; }
+        .type[aria-pressed="false"] .dot { background: #cbd5e1; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
+        .layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 1.5rem; align-items: start; }
+        .week, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 0 1rem; }
+        .grid { padding-bottom: 1rem; }
+        .week span { text-align: center; font-size: 0.9rem; font-weight: 700; color: #0e7490; padding: 0.75rem 0 0.4rem; }
+        .week span:first-child, .week span:last-child { color: #c2410c; }
+        .day { display: flex; flex-direction: column; gap: 4px; min-height: 108px; padding: 6px; text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; cursor: pointer; overflow: hidden; color: var(--text-primary); }
+        .day.weekend { background: #fff7ed; border-color: #fde4cc; }
+        .day.out { background: white; border-color: #f1f5f9; }
         .day.out .num { color: #64748b; font-weight: 400; }
-        .day.sel { box-shadow: inset 0 0 0 2px var(--primary-color); }
-        .num { font-size: 0.85rem; font-weight: 600; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; flex-shrink: 0; }
-        .today .num { background: var(--primary-hover); color: white !important; border-radius: 50%; }
-        .chip { font-size: 0.75rem; line-height: 1.35; padding: 1px 6px; border-radius: 4px; max-height: calc(2.7em + 2px); overflow: hidden; overflow-wrap: anywhere; flex-shrink: 0; background: var(--bg); color: var(--fg); }
-        .more { font-size: 0.75rem; color: var(--text-secondary); padding-left: 6px; }
-        .t-class   { --bg: #dbeafe; --fg: #1e3a8a; }
-        .t-meeting { --bg: #cffafe; --fg: #155e75; }
-        .t-lab     { --bg: #dcfce7; --fg: #14532d; }
-        .t-leave   { --bg: #ffedd5; --fg: #7c2d12; }
-        .t-other   { --bg: #e2e8f0; --fg: #1e293b; }
-        .side { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
-        .side h3 { font-size: 1.1rem; margin-bottom: 0.75rem; }
-        .item { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; margin-bottom: 0.6rem; overflow-wrap: anywhere; }
+        .day.out .chip { opacity: 0.75; }
+        .day:hover { border-color: #0e7490; box-shadow: 0 2px 8px rgba(14, 116, 144, 0.2); }
+        .day.today { background: #ecfeff; border-color: #0e7490; }
+        .day.sel { border-color: #0e7490; box-shadow: 0 0 0 2px #0e7490; }
+        .num { font-size: 0.95rem; font-weight: 700; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; flex-shrink: 0; }
+        .today .num { background: #0e7490; color: white !important; border-radius: 50%; }
+        .chip { font-size: 0.75rem; font-weight: 600; line-height: 1.35; padding: 2px 6px; border-radius: 5px; max-height: calc(2.7em + 4px); overflow: hidden; overflow-wrap: anywhere; flex-shrink: 0; background: var(--c); color: white; }
+        .more { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); padding-left: 6px; }
+        .side { display: grid; gap: 1.25rem; }
+        .card { background: white; border-radius: 16px; padding: 1.25rem; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12); }
+        .card h2 { font-size: 1.1rem; line-height: 1.4; margin-bottom: 0.75rem; }
+        .newBox { border: 2px solid #f97316; }
+        .badge { display: inline-block; min-width: 1.6rem; padding: 0 0.4rem; border-radius: 99px; background: #c2410c; color: white; text-align: center; font-size: 0.9rem; }
+        .item { background: var(--soft); border-radius: 10px; padding: 0.75rem; margin-bottom: 0.6rem; overflow-wrap: anywhere; }
         .item strong { display: block; }
         .item p { font-size: 0.9rem; color: var(--text-secondary); }
-        .item .tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 1px 8px; border-radius: 4px; background: var(--bg); color: var(--fg); margin-bottom: 0.25rem; }
-        .item .b { padding: 0.25rem 0.75rem; font-size: 0.85rem; margin: 0.5rem 0.4rem 0 0; }
+        .item .tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 1px 8px; border-radius: 4px; background: var(--c); color: white; margin-bottom: 0.25rem; }
+        .item .b { min-height: 36px; padding: 0.2rem 0.75rem; font-size: 0.85rem; margin: 0.5rem 0.4rem 0 0; }
+        .row { display: flex; gap: 0.7rem; align-items: baseline; width: 100%; padding: 0.55rem 0.5rem; border: 0; border-radius: 8px; background: transparent; text-align: left; color: var(--text-primary); cursor: pointer; }
+        .row:hover { background: #f1f5f9; }
+        .rowText { min-width: 0; overflow-wrap: anywhere; }
+        .rowText strong { display: block; font-size: 0.95rem; line-height: 1.35; }
+        .rowText span { font-size: 0.85rem; color: var(--text-secondary); }
         .muted { color: var(--text-secondary); font-size: 0.9rem; }
-        dialog { margin: auto; width: min(30rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; border: 0; border-radius: 12px; padding: 1.5rem; color: var(--text-primary); }
+        .dayList .wide { margin-top: 0.6rem; }
+        dialog { margin: auto; width: min(30rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; border: 0; border-radius: 16px; padding: 1.5rem; color: var(--text-primary); }
         dialog::backdrop { background: rgba(15, 23, 42, 0.5); }
         dialog h3 { font-size: 1.25rem; margin-bottom: 1rem; }
         .f { display: block; margin-bottom: 0.9rem; font-weight: 600; font-size: 0.9rem; }
@@ -215,16 +244,22 @@
         .err { color: #b91c1c; font-size: 0.9rem; margin: 0.5rem 0; }
         .acts { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem; }
 
-        @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } }
         @media (max-width: 768px) {
-            .hero { padding: 2rem 1rem; }
-            .hero h1 { font-size: 1.75rem; }
-            .hero p { font-size: 1rem; margin-bottom: 0; }
+            .hero { padding: 1.5rem 1rem; }
+            .hero h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+            .hero p { font-size: 1rem; }
             .nav-links { gap: 0.75rem; font-size: 0.85rem; }
             .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-            .cal { padding: 1.5rem 0.75rem 2rem; }
-            .day { min-height: 60px; align-items: center; gap: 2px; padding: 3px 1px; }
-            .chip { font-size: 0; width: 70%; height: 6px; padding: 0; background: var(--fg); flex-shrink: 0; }
+            .cal { padding: 1rem 0.75rem 2rem; }
+            .loginBar .b { width: 100%; justify-content: center; }
+            .top { padding: 0.75rem; }
+            .top > div { gap: 0.35rem; }
+            .top .b { padding: 0.4rem 0.6rem; }
+            .cal .top select { font-size: 1rem; padding: 0.25rem 0.15rem; }
+            .week, .grid { gap: 4px; padding-inline: 0.5rem; }
+            .day { min-height: 58px; align-items: center; gap: 3px; padding: 3px 2px; border-radius: 8px; }
+            .chip { font-size: 0; width: 75%; height: 6px; padding: 0; }
             .more { font-size: 0.7rem; padding: 0; line-height: 1; }
         }
         .logo { white-space: nowrap; }
@@ -254,30 +289,52 @@
 
     <main class="cal">
         <div id="notice" class="notice" role="status" hidden></div>
-        <div class="bar">
+        <section class="loginBar" id="loginBar" hidden>
             <div>
-                <button class="b" id="prev" aria-label="Previous month">←</button>
-                <button class="b" id="next" aria-label="Next month">→</button>
-                <button class="b" id="today">Today</button>
-                <h2 id="month" aria-live="polite"></h2>
+                <strong>Are you a lab member?</strong>
+                <p>Log in with your Google account to add your schedule.</p>
             </div>
-            <div>
-                <span id="who" class="who"></span>
-                <button class="b b-main" id="add" hidden>Add schedule</button>
-                <button class="b" id="login" hidden>Member login</button>
-                <button class="b" id="logout" hidden>Log out</button>
-            </div>
-        </div>
+            <button type="button" class="b b-main" id="login">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+                Member login
+            </button>
+        </section>
         <div class="layout">
-            <div>
+            <section class="board">
+                <div class="top">
+                    <div>
+                        <button type="button" class="b" id="prev" aria-label="Previous month">←</button>
+                        <select id="pickMonth" aria-label="Month"></select>
+                        <select id="pickYear" aria-label="Year"></select>
+                        <button type="button" class="b" id="next" aria-label="Next month">→</button>
+                        <button type="button" class="b" id="today">Today</button>
+                    </div>
+                    <div>
+                        <span id="who"></span>
+                        <button type="button" class="b b-main" id="add" hidden>Add schedule</button>
+                        <button type="button" class="b" id="logout" hidden>Log out</button>
+                    </div>
+                </div>
+                <div class="types" id="types" role="group" aria-label="Show or hide types"></div>
                 <div class="week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
                 <div class="grid" id="grid"></div>
-                <p class="muted" style="margin-top:0.75rem">All times are Taiwan time.</p>
-            </div>
-            <section class="side" aria-live="polite">
-                <h3 id="dayTitle"></h3>
-                <div id="dayList"></div>
+                <p class="muted" style="padding:0 1rem 1rem">All times are Taiwan time.</p>
             </section>
+            <div class="side">
+                <section class="card newBox" id="newBox" hidden>
+                    <h2>New schedules <span class="badge" id="newCount"></span></h2>
+                    <div id="newList"></div>
+                    <button type="button" class="b wide" id="markRead">Mark as read</button>
+                </section>
+                <section class="card" aria-live="polite">
+                    <h2 id="dayTitle"></h2>
+                    <div id="dayList" class="dayList"></div>
+                </section>
+                <section class="card">
+                    <h2>Coming up</h2>
+                    <div id="upcoming"></div>
+                </section>
+            </div>
         </div>
     </main>
 
