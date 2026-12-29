@@ -1,0 +1,584 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研究計畫 - TEC Lab</title>
+    <link rel="alternate" hreflang="en" href="https://tec-ccu.github.io/TEC-LAB/research.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://tec-ccu.github.io/TEC-LAB/research-zh.html">
+    <meta name="description" content="TEC Lab 研究計畫：燃燒動力學與碳煙生成、微流道散熱器，以及電動車電池熱管理。">
+    <meta property="og:title" content="研究計畫 - TEC Lab">
+    <meta property="og:description" content="TEC Lab 研究計畫：燃燒動力學與碳煙生成、微流道散熱器，以及電動車電池熱管理。">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <style>
+        :root {
+            --primary-color: #0891b2;
+            --primary-hover: #0e7490;
+            --secondary-color: #f97316;
+            --background: #ffffff;
+            --surface: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            color: var(--text-primary);
+            background: var(--background);
+            line-height: 1.6;
+        }
+
+        nav {
+            background: var(--background);
+            border-bottom: 2px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 52px;
+            width: auto;
+            vertical-align: middle;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+            color: white;
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .research-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .project-showcase {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 2px solid var(--border);
+        }
+
+        .image-slider {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            background: #f0f0f0;
+        }
+
+        .slider-images {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: white;
+        }
+
+        .slider-nav {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .slider-dot.active {
+            background: black;
+            width: 24px;
+            border-radius: 6px;
+        }
+
+        .project-content h3 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .highlights {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .highlights h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .highlights ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .highlights li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .highlights li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .tags {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .tag {
+            background: #e0f2fe;
+            color: #075985;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+            word-break: break-word;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.75rem; }
+            .section-title { font-size: 1.5rem; }
+            .image-slider { height: 300px; }
+            .nav-links { gap: 0.75rem; font-size: 0.85rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+        .logo { white-space: nowrap; }
+        @media (max-width: 768px) { .logo-img { height: 44px; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="zh.html" class="logo">
+                <img src="tec-logo.png" alt="TEC 標誌" class="logo-img">
+                TEC Lab
+            </a>
+            <ul class="nav-links">
+                <li><a href="zh.html">首頁</a></li>
+                <li><a href="research-zh.html">研究</a></li>
+                <li><a href="team-zh.html">團隊</a></li>
+                <li><a href="publications-zh.html">論文發表</a></li>
+                <li><a href="calendar-zh.html">行事曆</a></li>
+                                <li><a href="zh.html#contact">聯絡資訊</a></li>
+                <li><a href="research.html" lang="en">English</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>研究計畫</h1>
+            <p>以計算與創新推動熱流工程</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Project 1 -->
+        <section class="research-section">
+            <h2 class="section-title">化學動力學與燃燒</h2>
+            <p class="section-subtitle">發展高效率的動力學反應機制，用於燃料燃燒與污染物預測</p>
+            
+            <div class="project-showcase">
+                <div class="image-slider" id="slider1">
+                    <div class="slider-images">
+                        <div class="slide"><img src="combustion-img1.jpg" alt="火焰模擬網格、碳煙生成步驟與網格獨立性測試"></div>
+                        <div class="slide"><img src="combustion-img2.jpg" alt="用於簡化正十二烷反應機制的類神經網路，以及移除的物種數"></div>
+                        <div class="slide"><img src="combustion-img3.jpg" alt="火焰溫度與碳煙的模擬與量測結果，以及溫度與物種分布"></div>
+                    </div>
+                    <div class="slider-nav">
+                        <div class="slider-dot active" onclick="goToSlide(0, 'slider1')"></div>
+                        <div class="slider-dot" onclick="goToSlide(1, 'slider1')"></div>
+                        <div class="slider-dot" onclick="goToSlide(2, 'slider1')"></div>
+                    </div>
+                </div>
+
+                <div class="project-content">
+                    <h3>正十二烷動力學反應機制與碳煙生成預測</h3>
+                    <p class="project-description">
+                        運用機器學習技術，發展並驗證正十二烷燃燒的精簡化學動力學反應機制。本研究結合類神經網路與傳統路徑通量分析，建立高效率模型，預測柴油與航空燃油替代燃料中的碳煙生成與芳香烴物種。
+                    </p>
+                    
+                    <div class="highlights">
+                        <h4>主要成果</h4>
+                        <ul>
+                            <li>155 個物種的反應機制，計算速度提升 5.5 倍</li>
+                            <li>可預測的芳香烴物種由 5 種增加至 16 種</li>
+                            <li>以點火延遲與火焰速度的實驗數據進行驗證</li>
+                            <li>與 CFD 耦合，分析污染物的空間分布</li>
+                            <li>透過反應路徑分析揭示多環芳香烴 (PAH) 的生成路徑</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlights">
+                        <h4>最新研究：氨與氫混合燃料</h4>
+                        <p class="project-description" style="margin-bottom:0.75rem">氨與氫不含碳，將其與碳氫燃料混合是降低碳排放的一種方法。我們 2026 年發表於 <em>Fuel</em> 的 CFD 研究，探討乙烯／氨／氫火焰中的 C–N–H 化學、PAH 成長與碳煙生成。</p>
+                        <a href="https://doi.org/10.1016/j.fuel.2026.138737" style="color:var(--primary-hover);font-weight:600" target="_blank" rel="noopener">閱讀 Fuel 論文 →</a><br>
+                        <a href="https://doi.org/10.1002/kin.21775" style="color:var(--primary-hover);font-weight:600" target="_blank" rel="noopener">閱讀正十二烷論文 →</a>
+                    </div>
+
+                    <div class="tags">
+                        <span class="tag">CFD 建模</span>
+                        <span class="tag">機器學習</span>
+                        <span class="tag">化學動力學</span>
+                        <span class="tag">碳煙生成</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project 2 -->
+        <section class="research-section">
+            <h2 class="section-title">熱管理系統</h2>
+            <p class="section-subtitle">微流道散熱器最佳化，應用於高性能冷卻</p>
+            
+            <div class="project-showcase">
+                <div class="image-slider">
+                    <div class="slide"><img src="microchannel-manifolds-zh.svg" alt="三種微流道散熱器歧管的簡化示意圖：矩形、矩形加半圓形、漸擴漸縮形"></div>
+                </div>
+
+                <div class="project-content">
+                    <h3>歧管設計最佳化之微流道散熱器</h3>
+                    <p class="project-description">
+                        以 CFD 與實驗研究三種歧管構型的微流道散熱器：矩形、矩形加半圓形，以及漸擴漸縮形。研究重點為在電子冷卻應用中提高熱傳並降低壓降。
+                    </p>
+
+                    <div class="highlights">
+                        <h4>研究重點</h4>
+                        <ul>
+                            <li>漸擴漸縮形設計的熱傳係數提高 10%</li>
+                            <li>測試雷諾數範圍 342–857，並改變加熱功率（50–125 W）</li>
+                            <li>最佳化流道尺寸：寬 500 μm、深 3 mm</li>
+                            <li>改善流量分布，提高紐塞數</li>
+                            <li>適用於汽車、航太與電子冷卻</li>
+                        </ul>
+                    </div>
+
+                    <p><a href="https://doi.org/10.17485/ijst/2016/v9i36/101406" style="color:var(--primary-hover);font-weight:600" target="_blank" rel="noopener">閱讀微流道論文 →</a></p>
+
+                    <div class="tags">
+                        <span class="tag">熱傳</span>
+                        <span class="tag">微流道</span>
+                        <span class="tag">CFD 分析</span>
+                        <span class="tag">歧管設計</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project 3 -->
+        <section class="research-section" id="battery" style="scroll-margin-top:80px">
+            <h2 class="section-title">電池熱管理</h2>
+            <p class="section-subtitle">電動車電池熱管理：從傳統冷卻到人工智慧熱控制</p>
+
+            <div class="project-showcase">
+                <div class="project-content">
+                    <h3>電動車電池的冷卻與智慧控制</h3>
+                    <p class="project-description">
+                        電動車電池在快速充電與高功率輸出時，必須維持在安全的溫度範圍內。我們發表於 <em>Journal of Power Sources</em> 的回顧論文，串連電池芯的產熱方式、冷卻系統的設計，以及如何以智慧控制管理鋰離子電池與新興固態電池。
+                    </p>
+
+                    <div class="highlights">
+                        <h4>涵蓋主題</h4>
+                        <ul>
+                            <li>鋰離子與固態電池芯的產熱</li>
+                            <li>間接液冷、浸沒式冷卻與混合式冷卻</li>
+                            <li>快速充電的散熱需求</li>
+                            <li>融合物理的機器學習與數位孿生</li>
+                            <li>預測控制與強化學習</li>
+                        </ul>
+                    </div>
+
+                    <p><a href="https://doi.org/10.1016/j.jpowsour.2026.241872" style="color:var(--primary-hover);font-weight:600" target="_blank" rel="noopener">閱讀回顧論文 →</a></p>
+
+                    <div class="tags">
+                        <span class="tag">電動車</span>
+                        <span class="tag">電池冷卻</span>
+                        <span class="tag">機器學習</span>
+                        <span class="tag">固態電池</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="text-align:center;margin-top:4rem">
+            <h2 class="section-title">有興趣合作嗎？</h2>
+            <p class="section-subtitle">歡迎與我們聯絡，討論研究機會與合作</p>
+            <a href="zh.html#contact" class="tag" style="background:var(--primary-color);color:white;padding:1rem 2rem;font-size:1.1rem;text-decoration:none">與我們聯絡</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>聯絡資訊</h4>
+                    <ul>
+                        <li>機械工程學系</li>
+                        <li>國立中正大學</li>
+                        <li>電子郵件： <a href="mailto:anurag@ccu.edu.tw">anurag@ccu.edu.tw</a></li>
+                        <li>電話：(05) 272-0411 分機 33317</li>
+                        <li>研究室：工學院二館 525 室</li>
+                        <li>621301 嘉義縣民雄鄉大學路一段</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>快速連結</h4>
+                    <ul>
+                        <li><a href="research-zh.html">研究計畫</a></li>
+                        <li><a href="team-zh.html">團隊成員</a></li>
+                        <li><a href="publications-zh.html">論文發表</a></li>
+                        <li><a href="https://deptime.ccu.edu.tw/?Lang=en">系所網站</a></li>
+                        <li><a href="https://www.ccu.edu.tw/?Lang=en">學校網站</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>CAE/CFD 求職網站－國際</h4>
+                    <ul>
+                        <li><a href="https://www.indeed.com/jobs?q=cfd+engineer&l=">Indeed</a></li>
+                        <li><a href="https://www.linkedin.com/jobs/search?keywords=Computational%20Fluid%20Dynamics%20%28CFD%29">LinkedIn</a></li>
+                        <li><a href="https://www.glassdoor.com/Job/cfd-jobs-SRCH_KE0,3.htm">Glassdoor</a></li>
+                        <li><a href="https://www.cfd-online.com/Jobs/">CFD-Online</a></li>
+                        <li><a href="https://www.google.com/search?q=CFD+jobs+mechanical">Google Jobs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>CAE/CFD 求職網站－台灣／中國</h4>
+                    <ul>
+                        <li><a href="https://www.104.com.tw/jobs/search/?keyword=%E7%86%B1%E6%B5%81%20CFD">104 人力銀行</a></li>
+                        <li><a href="https://www.1111.com.tw/job-bank/job-index.asp?ks=%e7%86%b1%e6%b5%81%20cfd">1111 人力銀行</a></li>
+                        <li><a href="https://www.glassdoor.com/Job/china-cfd-jobs-SRCH_IL.0,5_IN48_KO6,9.htm">Glassdoor China</a></li>
+                        <li><a href="https://www.linkedin.com/jobs/search?keywords=%28CFD%29&location=Taipei%2C%20Taiwan">LinkedIn Taiwan</a></li>
+                        <li><a href="https://tw.indeed.com/jobs?q=+CFD&l=">Indeed Taiwan</a></li>
+                        <li><a href="https://www.careerjet.com.tw/cfd-engineer-jobs.html">CareerJet Taiwan</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 國立中正大學 熱工程與計算實驗室。版權所有。
+            </div>
+        </div>
+    </footer>
+
+    <p style="text-align:center;margin-top:2rem"><a href="zh.html" style="color:var(--text-secondary);text-decoration:none">← 回首頁</a></p>
+
+    <script>
+        let currentSlide = {
+            'slider1': 0
+        };
+
+        function goToSlide(index, sliderId) {
+            const slider = document.getElementById(sliderId);
+            const slides = slider.querySelector('.slider-images');
+            const dots = slider.querySelectorAll('.slider-dot');
+            
+            currentSlide[sliderId] = index;
+            slides.style.transform = `translateX(-${index * 100}%)`;
+            
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function autoAdvance() {
+            Object.keys(currentSlide).forEach(sliderId => {
+                const slider = document.getElementById(sliderId);
+                if (slider) {
+                    const totalSlides = slider.querySelectorAll('.slider-dot').length;
+                    const nextSlide = (currentSlide[sliderId] + 1) % totalSlides;
+                    goToSlide(nextSlide, sliderId);
+                }
+            });
+        }
+
+        setInterval(autoAdvance, 4000);
+    </script>
+</body>
+</html>
+
+

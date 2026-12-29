@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>團隊成員 - TEC Lab</title>
+    <link rel="alternate" hreflang="en" href="https://tec-ccu.github.io/TEC-LAB/team.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://tec-ccu.github.io/TEC-LAB/team-zh.html">
+    <meta name="description" content="認識國立中正大學 TEC Lab 團隊，並了解碩士與博士生如何加入。">
+    <meta property="og:title" content="團隊成員 - TEC Lab">
+    <meta property="og:description" content="認識國立中正大學 TEC Lab 團隊，並了解碩士與博士生如何加入。">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <style>
+        :root {
+            --primary-color: #0891b2;
+            --primary-hover: #0e7490;
+            --secondary-color: #f97316;
+            --background: #ffffff;
+            --surface: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            color: var(--text-primary);
+            background: var(--background);
+            line-height: 1.6;
+        }
+
+        nav {
+            background: var(--background);
+            border-bottom: 2px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo { font-size: 1.25rem; font-weight: 700; color: var(--primary-color); display: flex; align-items: center; gap: 0.3rem; } .logo-img { height: 52px; width: auto; vertical-align: middle; }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+            color: white;
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* --- NEW TAB SYSTEM STYLES --- */
+        .tabs-container {
+            max-width: 1200px;
+            margin: -2rem auto 2rem;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 10;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            border: none;
+            background: white;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 6px 12px rgba(8, 145, 178, 0.2);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* ----------------------------- */
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem 3rem;
+        }
+
+        .pi-section {
+            background: var(--surface);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            border: 2px solid var(--border);
+        }
+
+        .pi-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .pi-bio {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .coming-soon-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--surface);
+            border-radius: 12px;
+            margin: 3rem 0;
+        }
+
+        .coming-soon-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .coming-soon-title {
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .coming-soon-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .recruitment-box {
+            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .recruitment-box h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .recruitment-box p {
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+
+        .recruitment-box ul {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .recruitment-box ul li {
+            padding: 0.5rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .recruitment-box ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 2rem; text-align: left; }
+
+        .footer-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.75rem; }
+            .coming-soon-icon { font-size: 3.5rem; }
+            .coming-soon-title { font-size: 1.5rem; }
+            .nav-links { gap: 0.75rem; font-size: 0.85rem; }
+            .tab-btn { padding: 0.75rem 1rem; font-size: 0.95rem; flex: 1; text-align: center; }
+            .tabs-container { margin-top: -1.5rem; }
+        }
+        .logo { white-space: nowrap; }
+        @media (max-width: 768px) { .logo-img { height: 44px; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo"><img src="tec-logo.png" alt="TEC 標誌" class="logo-img">TEC Lab</div>
+            <ul class="nav-links">
+                <li><a href="zh.html">首頁</a></li>
+                <li><a href="research-zh.html">研究</a></li>
+                <li><a href="team-zh.html">團隊</a></li>
+                <li><a href="publications-zh.html">論文發表</a></li>
+                <li><a href="calendar-zh.html">行事曆</a></li>
+                <li><a href="zh.html#contact">聯絡資訊</a></li>
+                <li><a href="team.html" lang="en">English</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" style="padding-bottom: 5rem;">
+        <h1>團隊成員</h1>
+        <p>認識熱工程與計算實驗室的成員</p>
+    </section>
+
+    <!-- Tab Navigation Buttons -->
+    <div class="tabs-container">
+        <button class="tab-btn active" onclick="openTab(event, 'CurrentMembers')">現任成員</button>
+        <button class="tab-btn" onclick="openTab(event, 'JoinUs')">加入我們</button>
+        <button class="tab-btn" onclick="openTab(event, 'LabPolicies')">實驗室規範</button>
+    </div>
+
+    <div class="container">
+        
+        <!-- ========================================== -->
+        <!-- TAB 1: CURRENT MEMBERS -->
+        <!-- ========================================== -->
+        <div id="CurrentMembers" class="tab-content active">
+            <!-- PI Section -->
+            <div class="pi-section">
+                <h2 style="text-align:center;font-size:2rem;margin-bottom:2rem;color:var(--text-primary)">實驗室主持人</h2>
+                <div class="pi-container">
+                    <img src="anurag.jpg" alt="Dr. Anurag Dahiya" style="width:180px;height:180px;border-radius:50%;object-fit:cover;border:4px solid var(--primary-color);flex-shrink:0">
+                    <div class="pi-bio">
+                        <h3 style="font-size:1.5rem;margin-bottom:0.5rem;color:var(--text-primary)">Dr. Anurag Dahiya</h3>
+                        <p style="font-size:1rem;color:var(--text-secondary);margin-bottom:0.5rem">
+                            助理教授<br>
+                            機械工程學系<br>
+                            國立中正大學
+                        </p>
+                        <p style="font-size:1rem;color:var(--text-secondary);margin-top:1rem;line-height:1.6">
+                            Dr. Dahiya 的研究專長為燃料燃燒的化學動力學，以及運用先進 CFD 技術進行熱交換器的熱流設計。他結合詳細反應機制與高擬真模擬，提升能源系統的效率與安全性。
+                        </p>
+                        <p style="font-size:0.95rem;color:var(--text-secondary);margin-top:1rem">
+                            <strong>電子郵件：</strong> <a href="mailto:anurag@ccu.edu.tw" style="color:var(--primary-color);text-decoration:none">anurag@ccu.edu.tw</a><br>
+                            <strong>研究室：</strong> 工學院二館 525 室<br>
+                            <strong>Google 學術搜尋：</strong> <a href="https://scholar.google.com/citations?hl=en&user=JCFPK8YAAAAJ" style="color:var(--primary-color);text-decoration:none">查看個人頁面</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Master's Students Section -->
+            <div class="pi-section">
+                <h2 style="text-align:center;font-size:2rem;margin-bottom:2rem;color:var(--text-primary)">碩士生</h2>
+                
+                <!-- Vishal's Profile -->
+                <div class="pi-container">
+                    <img src="vishal.jpg" alt="Vishal Dnyaneshwar Kekan" style="width:180px;height:180px;border-radius:50%;object-fit:cover;border:4px solid var(--primary-color);flex-shrink:0">
+                    <div class="pi-bio">
+                        <h3 style="font-size:1.5rem;margin-bottom:0.5rem;color:var(--text-primary)">Vishal Dnyaneshwar Kekan</h3>
+                        <p style="font-size:1rem;color:var(--text-secondary);margin-bottom:0.5rem">
+                            碩士生（2026 年 9 月加入）<br>
+                            智慧製造碩士學程（INTENSE Program）<br>
+                            國立中正大學
+                        </p>
+                        <p style="font-size:1rem;color:var(--text-secondary);margin-top:1rem;line-height:1.6">
+                            <strong>研究專長：</strong> 機械設計、CAD 與結構分析。<br>
+                            <strong>學歷：</strong> 印度 Sanjivani College of Engineering 機械工程學士。
+                        </p>
+                        <p style="font-size:0.95rem;color:var(--text-secondary);margin-top:1rem">
+                            <strong>電子郵件：</strong> <a href="mailto:Vishalkekan2@gmail.com" style="color:var(--primary-color);text-decoration:none">Vishalkekan2@gmail.com</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Cheng's Profile -->
+                <div class="pi-container" style="margin-top: 4rem; padding-top: 4rem; border-top: 1px solid var(--border);">
+                    <img src="Cheng.jpg" alt="Cheng-Hsing Cheng" style="width:180px;height:180px;border-radius:50%;object-fit:cover;border:4px solid var(--primary-color);flex-shrink:0">
+                    <div class="pi-bio">
+                        <h3 style="font-size:1.5rem;margin-bottom:0.5rem;color:var(--text-primary)">鄭建興 (Cheng-Hsing Cheng)</h3>
+                        <p style="font-size:1rem;color:var(--text-secondary);margin-bottom:0.5rem">
+                            碩士生<br>
+                            機械工程學系<br>
+                            國立中正大學
+                        </p>
+                        <p style="font-size:1rem;color:var(--text-secondary);margin-top:1rem;line-height:1.6">
+                            <strong>研究專長：</strong> CFD、流體力學。<br>
+                            <strong>學歷：</strong> 淡江大學航空太空工程學士（新北市）。
+                        </p>
+                        <p style="font-size:0.95rem;color:var(--text-secondary);margin-top:1rem">
+                            <strong>電子郵件：</strong> <a href="mailto:g15420107@ccu.edu.tw" style="color:var(--primary-color);text-decoration:none">g15420107@ccu.edu.tw</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: JOIN US -->
+        <!-- ========================================== -->
+        <div id="JoinUs" class="tab-content">
+            
+            <div class="coming-soon-section">
+                <div class="coming-soon-icon">🚀</div>
+                <h2 class="coming-soon-title">建立我們的研究團隊</h2>
+                <p class="coming-soon-text">
+                    TEC Lab 積極招募有才華、有熱忱的碩士與博士生加入研究團隊，投入前瞻的熱流工程研究。
+                </p>
+            </div>
+
+            <div class="recruitment-box">
+                <h3>加入我們的實驗室！</h3>
+                <p>我們正在尋找對下列領域有熱忱的研究生：</p>
+                <ul>
+                    <li>化學動力學與燃燒模擬</li>
+                    <li>計算流體力學 (CFD)</li>
+                    <li>熱管理系統</li>
+                    <li>熱交換器設計與最佳化</li>
+                    <li>電動車電池熱管理</li>
+                    <li>人工智慧與機器學習在熱工程的應用</li>
+                </ul>
+                <p style="margin-top:2rem;font-weight:600">我們提供：</p>
+                <ul>
+                    <li>業界常用軟體（ANSYS、COMSOL、OpenFOAM）的實作經驗</li>
+                    <li>在高影響力期刊發表論文的機會</li>
+                    <li>完整規劃的 2 年碩士或 3 至 4 年博士訓練</li>
+                    <li>扎實的理論與模擬基礎</li>
+                    <li>產業界與學術界的職涯準備</li>
+                </ul>
+                <a href="mailto:anurag@ccu.edu.tw" class="btn" style="margin-top:1.5rem">聯絡 Dr. Dahiya</a>
+            </div>
+
+            <!-- Guidelines for Prospective Students -->
+            <div style="background:var(--surface);border-radius:12px;padding:2.5rem;margin-top:3rem;border:2px solid var(--border)">
+                <h2 style="color:var(--primary-color);font-size:2rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem">
+                    📋 申請學生須知
+                </h2>
+                <p style="color:var(--text-secondary);margin-bottom:2rem">給有意加入研究團隊的學生的重要資訊</p>
+                
+                <div style="display:grid;gap:1.5rem">
+                    <div style="background:white;padding:1.5rem;border-radius:8px;border-left:4px solid var(--primary-color)">
+                        <h3 style="color:var(--text-primary);font-size:1.2rem;margin-bottom:0.5rem">📧 申請方式</h3>
+                        <p style="color:var(--text-secondary);line-height:1.6">
+                            有興趣的學生請寄電子郵件至 <a href="mailto:anurag@ccu.edu.tw" style="color:var(--primary-color)">anurag@ccu.edu.tw</a> ，並附上：
+                        </p>
+                        <ul style="margin-top:0.5rem;color:var(--text-secondary);line-height:1.8">
+                            <li>履歷</li>
+                            <li>成績單</li>
+                            <li>研究興趣簡述</li>
+                            <li>相關論文或專題（如有）</li>
+                        </ul>
+                    </div>
+
+                    <div style="background:white;padding:1.5rem;border-radius:8px;border-left:4px solid #0e7490">
+                        <h3 style="color:var(--text-primary);font-size:1.2rem;margin-bottom:0.5rem">🎓 申請條件</h3>
+                        <ul style="color:var(--text-secondary);line-height:1.8">
+                            <li>✓ 具備機械工程、化學工程或相關領域的扎實背景</li>
+                            <li>✓ 熟悉程式設計（Python、MATLAB 或 C/C++）</li>
+                            <li>✓ 良好的英文溝通能力（寫作與口說）</li>
+                            <li>✓ 主動積極、樂於學習</li>
+                            <li>✓ 有 CFD 軟體經驗者尤佳，但非必要條件</li>
+                        </ul>
+                    </div>
+
+                    <div style="background:white;padding:1.5rem;border-radius:8px;border-left:4px solid #059669">
+                        <h3 style="color:var(--text-primary);font-size:1.2rem;margin-bottom:0.5rem">⏱️ 申請時程</h3>
+                        <p style="color:var(--text-secondary);line-height:1.6">
+                            • <strong>秋季入學：</strong> 1 月至 5 月受理申請<br>
+                            • <strong>春季入學：</strong> 8 月至 11 月受理申請<br>
+                            • 入選者將受邀面談<br>
+                            • 通常於面談後 2 至 4 週內通知結果
+                        </p>
+                    </div>
+
+                    <div style="background:white;padding:1.5rem;border-radius:8px;border-left:4px solid #dc2626">
+                        <h3 style="color:var(--text-primary);font-size:1.2rem;margin-bottom:0.5rem">💡 加入後的學習環境</h3>
+                        <ul style="color:var(--text-secondary);line-height:1.8">
+                            <li>✓ 定期團隊會議與一對一討論</li>
+                            <li>✓ 在研討會發表的機會</li>
+                            <li>✓ 合作的研究環境</li>
+                            <li>✓ 可使用高效能計算資源</li>
+                            <li>✓ 職涯發展指導</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: LAB POLICIES -->
+        <!-- ========================================== -->
+        <div id="LabPolicies" class="tab-content">
+            
+            <!-- Research Philosophy & General Guidelines -->
+            <div style="max-width:900px;margin:0 auto;background:var(--surface);padding:2.5rem;border-radius:12px;border:2px solid var(--border)">
+                <h2 style="text-align:center;font-size:2rem;margin-bottom:0.5rem;color:var(--text-primary);border-bottom:3px solid var(--primary-color);display:inline-block;padding-bottom:0.5rem">實驗室規範與期望</h2>
+                
+                <div style="margin-top: 2rem; margin-bottom:2.5rem">
+                    <h3 style="color:var(--primary-color);margin-bottom:1rem;font-size:1.3rem">研究理念</h3>
+                    <p style="color:var(--text-secondary);line-height:1.8">
+                        本實驗室秉持誠信、合作與持續學習的精神，致力於高品質的熱流工程研究。我們努力營造專業的環境，追求學術卓越，並協助學生為產業界與學術界的職涯做好準備。
+                    </p>
+                </div>
+
+                <!-- Lab Hours -->
+                <div style="margin-bottom:2.5rem;background:white;padding:1.5rem;border-radius:8px;border-left:4px solid var(--primary-color)">
+                    <h3 style="color:var(--primary-color);margin-bottom:1rem;font-size:1.3rem">⏰ 實驗室工作時間</h3>
+                    <p style="color:var(--text-secondary);margin-bottom:1rem;line-height:1.8">
+                        研究生必須依下列其中一種時段固定到實驗室：
+                    </p>
+                    <ul style="list-style:none;padding:0;margin-bottom:1rem">
+                        <li style="padding:0.5rem 0;padding-left:2rem;position:relative;color:var(--text-secondary)">
+                            <span style="position:absolute;left:0;color:var(--primary-color);font-weight:bold">•</span>
+                            <strong>方案 A：</strong> 上午 9:00 至下午 5:30（含 1 小時午休）
+                        </li>
+                        <li style="padding:0.5rem 0;padding-left:2rem;position:relative;color:var(--text-secondary)">
+                            <span style="position:absolute;left:0;color:var(--primary-color);font-weight:bold">•</span>
+                            <strong>方案 B：</strong> 上午 10:00 至下午 6:30（含 1 小時午休）
+                        </li>
+                    </ul>
+                    <p style="color:var(--text-secondary);line-height:1.8;font-size:0.95rem;background:#f0f9ff;padding:1rem;border-radius:6px">
+                        <strong>備註：</strong> 上課時間計入工作時數。有課的日子，學生不需延長在實驗室的時間。
+                    </p>
+                </div>
+
+                <!-- Leave Policy -->
+                <div style="margin-bottom:2.5rem;background:white;padding:1.5rem;border-radius:8px;border-left:4px solid #dc2626">
+                    <h3 style="color:var(--text-primary);font-size:1.2rem;margin-bottom:0.5rem">📅 請假規定</h3>
+                    <ul style="color:var(--text-secondary);line-height:1.8">
+                        <li><strong>事先請假：</strong> 所有請假申請必須至少於請假日的 <strong>前一天</strong> 提出</li>
+                        <li><strong>當日請假：</strong> 如需當日請假，請立即告知 Dr. Dahiya。是否核准將視情況的緊急程度與性質而定</li>
+                        <li><strong>請假方式：</strong> 請以電子郵件將請假申請寄至 <a href="mailto:anurag@ccu.edu.tw" style="color:var(--primary-color)">anurag@ccu.edu.tw</a> ，並註明請假日期與事由。</li>
+                        <li><strong>緊急請假：</strong> 如遇緊急醫療狀況或突發事件，請儘快告知</li>
+                    </ul>
+                </div>
+
+                <!-- Core Expectations & Conduct -->
+                <div style="margin-bottom:2.5rem;background:white;padding:1.5rem;border-radius:8px;border-left:4px solid #059669">
+                    <h3 style="color:var(--text-primary);font-size:1.2rem;margin-bottom:0.5rem">👥 專業行為與研究倫理</h3>
+                    <ul style="color:var(--text-secondary);line-height:1.8">
+                        <li>✓ 與主持人保持定期溝通，並出席所有排定的團隊會議</li>
+                        <li>✓ 以專業與尊重的態度對待所有實驗室成員</li>
+                        <li>✓ 保持工作空間整潔有序</li>
+                        <li>✓ 恪守研究倫理，正確引用文獻，並誠實呈報結果</li>
+                        <li>✓ 對未發表的研究數據與成果保密</li>
+                        <li>✓ 負責任地使用計算資源，並妥善維護實驗室設備</li>
+                        <li>✓ 每週五下午 5:00 前繳交每週進度報告</li>
+                    </ul>
+                </div>
+
+                <!-- Thesis Timeline -->
+                <div style="margin-bottom:2.5rem;background:white;padding:1.5rem;border-radius:8px">
+                    <h3 style="color:var(--primary-color);margin-bottom:1rem;font-size:1.3rem">📚 論文進度</h3>
+                    <p style="color:var(--text-secondary);margin-bottom:1rem;line-height:1.8">
+                        <strong>碩士生（2 年）：</strong> 第 1 年完成修課，第 2 年前進行研究並發表成果，如期完成學位口試。
+                    </p>
+                    <p style="color:var(--text-secondary);line-height:1.8">
+                        <strong>博士生（3 至 4 年）：</strong> 展現獨立研究能力，在高影響力期刊發表論文，並為領域提出原創方法。
+                    </p>
+                </div>
+
+                <!-- Consequences -->
+                <div style="background:#fef2f2;padding:1.5rem;border-radius:8px;border-left:4px solid #dc2626">
+                    <h3 style="color:#dc2626;font-size:1.1rem;margin-bottom:0.5rem">⚠️ 違反規範</h3>
+                    <p style="color:var(--text-secondary);line-height:1.6">
+                        無正當理由屢次違反實驗室規範者，可能導致：
+                    </p>
+                    <ul style="color:var(--text-secondary);line-height:1.8;margin-top:0.5rem">
+                        <li>正式警告並留存面談紀錄</li>
+                        <li>喪失使用實驗室資源與設備的權限</li>
+                        <li>減少或取消經費補助</li>
+                        <li>情節嚴重者，將被要求退出研究團隊</li>
+                    </ul>
+                    <p style="color:var(--text-secondary);line-height:1.6;margin-top:0.5rem;font-style:italic">
+                        我們的目標是維持有成效且互助合作的研究環境。這些規範確保所有成員受到公平對待並各負其責。
+                    </p>
+                </div>
+
+                <div style="margin-top:2rem;text-align:center;padding-top:1.5rem;border-top:1px solid var(--border)">
+                    <p style="color:var(--text-secondary);font-size:0.95rem">
+                        對實驗室規範有疑問嗎？請聯絡 Dr. Dahiya： <a href="mailto:anurag@ccu.edu.tw" style="color:var(--primary-color);text-decoration:none;font-weight:600">anurag@ccu.edu.tw</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- End Container -->
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>聯絡資訊</h4>
+                    <ul>
+                        <li>機械工程學系</li>
+                        <li>國立中正大學</li>
+                        <li>電子郵件： <a href="mailto:anurag@ccu.edu.tw">anurag@ccu.edu.tw</a></li>
+                        <li>電話：(05) 272-0411 分機 33317</li>
+                        <li>研究室：工學院二館 525 室</li>
+                        <li>621301 嘉義縣民雄鄉大學路一段</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>快速連結</h4>
+                    <ul>
+                        <li><a href="research-zh.html">研究計畫</a></li>
+                        <li><a href="team-zh.html">團隊成員</a></li>
+                        <li><a href="publications-zh.html">論文發表</a></li>
+                        <li><a href="https://deptime.ccu.edu.tw/?Lang=en">系所網站</a></li>
+                        <li><a href="https://www.ccu.edu.tw/?Lang=en">學校網站</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>CAE/CFD 求職網站－國際</h4>
+                    <ul>
+                        <li><a href="https://www.indeed.com/jobs?q=cfd+engineer&l=">Indeed</a></li>
+                        <li><a href="https://www.linkedin.com/jobs/search?keywords=Computational%20Fluid%20Dynamics%20%28CFD%29">LinkedIn</a></li>
+                        <li><a href="https://www.glassdoor.com/Job/cfd-jobs-SRCH_KE0,3.htm">Glassdoor</a></li>
+                        <li><a href="https://www.cfd-online.com/Jobs/">CFD-Online</a></li>
+                        <li><a href="https://www.google.com/search?q=CFD+jobs+mechanical">Google Jobs</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>CAE/CFD 求職網站－台灣／中國</h4>
+                    <ul>
+                        <li><a href="https://www.104.com.tw/jobs/search/?keyword=%E7%86%B1%E6%B5%81%20CFD">104 人力銀行</a></li>
+                        <li><a href="https://www.1111.com.tw/job-bank/job-index.asp?ks=%e7%86%b1%e6%b5%81%20cfd">1111 人力銀行</a></li>
+                        <li><a href="https://www.glassdoor.com/Job/china-cfd-jobs-SRCH_IL.0,5_IN48_KO6,9.htm">Glassdoor China</a></li>
+                        <li><a href="https://www.linkedin.com/jobs/search?keywords=%28CFD%29&location=Taipei%2C%20Taiwan">LinkedIn Taiwan</a></li>
+                        <li><a href="https://tw.indeed.com/jobs?q=+CFD&l=">Indeed Taiwan</a></li>
+                        <li><a href="https://www.careerjet.com.tw/cfd-engineer-jobs.html">CareerJet Taiwan</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 國立中正大學 熱工程與計算實驗室。版權所有。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script to handle tab switching -->
+    <script>
+        function openTab(evt, tabName) {
+            // Hide all tab content
+            var tabcontent = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            
+            // Remove active class from all buttons
+            var tablinks = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            
+            // Show current tab and add active class to clicked button
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.className += " active";
+        }
+    </script>
+</body>
+</html>

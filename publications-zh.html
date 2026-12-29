@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>論文發表 - TEC Lab</title>
+    <link rel="alternate" hreflang="en" href="https://tec-ccu.github.io/TEC-LAB/publications.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://tec-ccu.github.io/TEC-LAB/publications-zh.html">
+    <meta name="description" content="Dr. Anurag Dahiya 與 TEC Lab 的期刊與研討會論文，附 DOI 連結與引用次數。">
+    <meta property="og:title" content="論文發表 - TEC Lab">
+    <meta property="og:description" content="Dr. Anurag Dahiya 與 TEC Lab 的期刊與研討會論文，附 DOI 連結與引用次數。">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <style>
+        :root {
+            --primary-color: #0891b2;
+            --primary-hover: #0e7490;
+            --secondary-color: #f97316;
+            --background: #ffffff;
+            --surface: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            color: var(--text-primary);
+            background: var(--background);
+            line-height: 1.6;
+        }
+
+        nav {
+            background: var(--background);
+            border-bottom: 2px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        display: flex;
+                        align-items: center;
+            gap: 0.3rem;        }
+
+                .logo-img {
+            height: 52px;                                width: auto;
+                                vertical-align: middle;
+                            }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+            color: white;
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .publication-item {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .publication-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateX(4px);
+        }
+
+        .pub-number {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .pub-authors {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .pub-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .pub-venue {
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .pub-meta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 0.75rem;
+        }
+
+        .pub-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .pub-link:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+
+        .citation-badge {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .year-badge {
+            background: #e0f2fe;
+            color: #075985;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+                .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 2rem; text-align: left; }
+
+        .footer-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .nav-links {
+                gap: 0.75rem;
+                font-size: 0.85rem;
+            }
+        }
+        .logo { white-space: nowrap; }
+        @media (max-width: 768px) { .logo-img { height: 44px; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo"><img src="tec-logo.png" alt="TEC 標誌" class="logo-img">TEC Lab</div>
+            <ul class="nav-links">
+                <li><a href="zh.html">首頁</a></li>
+                <li><a href="research-zh.html">研究</a></li>
+                <li><a href="team-zh.html">團隊</a></li>
+                <li><a href="publications-zh.html">論文發表</a></li>
+                <li><a href="calendar-zh.html">行事曆</a></li>
+                <li><a href="zh.html#contact">聯絡資訊</a></li>
+                <li><a href="publications.html" lang="en">English</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>論文發表</h1>
+        <p>熱工程與計算實驗室的研究成果</p>
+    </section>
+
+    <div class="container">
+        <!-- Journal Publications -->
+        <h2 class="section-title">期刊論文</h2>
+        <p class="section-subtitle">經同儕審查的國際期刊論文。引用次數來源： <a href="https://scholar.google.com/citations?hl=en&user=JCFPK8YAAAAJ" style="color:var(--primary-hover)" target="_blank" rel="noopener">Google 學術搜尋</a>，2026 年 12 月。</p>
+
+        <div class="publication-item">
+            <div class="pub-number">J1</div>
+            <div class="pub-authors">Addisu Yenesew Kebede, Merera Jiren, <strong>A. Dahiya</strong>, Hee-Chang Lim</div>
+            <div class="pub-title">Evolution of battery thermal management for electric vehicles: From conventional cooling to AI-driven thermal control for lithium-ion and emerging solid-state batteries</div>
+            <div class="pub-venue">Journal of Power Sources, 2027, Vol. 700, 241872</div>
+            <div class="pub-meta">
+                <span class="year-badge">2027</span>
+                <a href="https://doi.org/10.1016/j.jpowsour.2026.241872" class="pub-link" target="_blank" rel="noopener">DOI 連結 →</a>
+            </div>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-number">J2</div>
+            <div class="pub-authors"><strong>A. Dahiya</strong>, Zi-Jia Wang, Kuang C. Lin</div>
+            <div class="pub-title">C–N–H chemistry, PAH growth and soot formation in non-premixed flames of ethylene/ammonia/hydrogen: A CFD study</div>
+            <div class="pub-venue">Fuel, 2026, Vol. 423, 138737</div>
+            <div class="pub-meta">
+                <span class="year-badge">2026</span>
+                <a href="https://doi.org/10.1016/j.fuel.2026.138737" class="pub-link" target="_blank" rel="noopener">DOI 連結 →</a>
+            </div>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-number">J3</div>
+            <div class="pub-authors"><strong>A. Dahiya</strong>, Hairong Tao, Kuang C. Lin</div>
+            <div class="pub-title">n-dodecane mechanism with ANN-assisted reduction for CFD modeling to predict formation of light-weight aromatics and soot in diffusion flames: Comparison with experimental data</div>
+            <div class="pub-venue">International Journal of Chemical Kinetics, 2025, Vol. 57, 315-331</div>
+            <div class="pub-meta">
+                <span class="year-badge">2025</span>
+                <span class="citation-badge">📚 引用 5 次</span>
+                <a href="https://doi.org/10.1002/kin.21775" class="pub-link" target="_blank">DOI 連結 →</a>
+            </div>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-number">J4</div>
+            <div class="pub-authors"><strong>A. Dahiya</strong>, Hairong Tao, Chih-Chia Lin, Kuang C. Lin</div>
+            <div class="pub-title">Skeletal kinetic mechanism for predicting formation of non-fuel hydrocarbons and soot in ethylene flames - A CFD approach</div>
+            <div class="pub-venue">Fuel Processing Technology, 2023, Vol. 249, 107847</div>
+            <div class="pub-meta">
+                <span class="year-badge">2023</span>
+                <span class="citation-badge">📚 引用 8 次</span>
+                <a href="https://doi.org/10.1016/j.fuproc.2023.107847" class="pub-link" target="_blank">DOI 連結 →</a>
+            </div>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-number">J5</div>
+            <div class="pub-authors">Kuang C. Lin, <strong>A. Dahiya</strong>, Hairong Tao, Fan-Hsu Kao</div>
+            <div class="pub-title">Combustion mechanism and CFD investigation of methyl isobutanoate as a component of biodiesel surrogate</div>
+            <div class="pub-venue">Energy, 2022, Vol. 249, 123589</div>
+            <div class="pub-meta">
+                <span class="year-badge">2022</span>
+                <span class="citation-badge">📚 引用 10 次</span>
+                <a href="https://doi.org/10.1016/j.energy.2022.123589" class="pub-link" target="_blank">DOI 連結 →</a>
+            </div>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-number">J6</div>
+            <div class="pub-authors">Tao-Qian Tang, Sheng-Yen Hsu, <strong>A. Dahiya</strong>, Chang Hwei Soh, Kuang C. Lin</div>
+            <div class="pub-title">Numerical modeling of pulsatile blood flow through a mini-oxygenator in artificial lungs</div>
+            <div class="pub-venue">Computer Methods and Programs in Biomedicine, 2021, Vol. 208, 106241</div>
+            <div class="pub-meta">
+                <span class="year-badge">2021</span>
+                <span class="citation-badge">📚 引用 19 次</span>
+                <a href="https://doi.org/10.1016/j.cmpb.2021.106241" class="pub-link" target="_blank">DOI 連結 →</a>
+            </div>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-number">J7</div>
+            <div class="pub-authors">Hao Lee, <strong>A. Dahiya</strong>, Kuang C. Lin, Xiang Chen, Wei-Cheng Wang</div>
+            <div class="pub-title">Numerical simulation of ignition delay time for petroleum and renewable fuels</div>
+            <div class="pub-venue">Fuel, 2021, Vol. 304, 121345</div>
+            <div class="pub-meta">
+                <span class="year-badge">2021</span>
+                <span class="citation-badge">📚 引用 23 次</span>
+                <a href="https://doi.org/10.1016/j.fuel.2021.121345" class="pub-link" target="_blank">DOI 連結 →</a>
+            </div>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-number">J8</div>
+            <div class="pub-authors">U Sajjad, M Amer, HM Ali, <strong>A Dahiya</strong>, N Abbas</div>
+            <div class="pub-title">Cost effective cooling of photovoltaic modules to improve efficiency</div>
+            <div class="pub-venue">Case Studies in Thermal Engineering, 2019, Vol. 14, 100420</div>
+            <div class="pub-meta">
+                <span class="year-badge">2019</span>
+                <span class="citation-badge">📚 引用 198 次</span>
+                <a href="https://doi.org/10.1016/j.csite.2019.100420" class="pub-link" target="_blank">DOI 連結 →</a>
+            </div>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-number">J9</div>
+            <div class="pub-authors">Syed Muhammad Ammar, Naseem Abbas, Saleem Abbas, Hafiz Muhammad Ali, Iftikhar Hussain, Muhammad Mansoor Janjua, Uzair Sajjad, <strong>A. Dahiya</strong></div>
+            <div class="pub-title">Condensing heat transfer coefficients of r134a in smooth and grooved multiport flat tubes of automotive heat exchanger: an experimental investigation</div>
+            <div class="pub-venue">International Journal of Heat and Mass Transfer, 2019, Vol. 134, 366-376</div>
+            <div class="pub-meta">
+                <span class="year-badge">2019</span>
+                <span class="citation-badge">📚 引用 51 次</span>
+                <a href="https://doi.org/10.1016/j.ijheatmasstransfer.2019.01.047" class="pub-link" target="_blank">DOI 連結 →</a>
+            </div>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-number">J10</div>
+            <div class="pub-authors"><strong>A. Dahiya</strong>, SS Sehgal, H Singh</div>
+            <div class="pub-title">
+CFD and heat transfer analysis of microchannel heat sink with different inlet and outlet flow arrangements</div>
+            <div class="pub-venue">Indian Journal of Science and Technology, 2016, Vol. 9 (36), 1-5</div>
+            <div class="pub-meta">
+                <span class="year-badge">2016</span>
+                <span class="citation-badge">📚 引用 8 次</span>
+                <a href="https://doi.org/10.17485/ijst/2016/v9i36/101406" class="pub-link" target="_blank" rel="noopener">DOI 連結 →</a>
+            </div>
+        </div>
+
+        <!-- Conference Publications -->
+        <h2 class="section-title" style="margin-top:4rem">研討會論文</h2>
+        <p class="section-subtitle">國際與國內研討會發表</p>
+
+        <div class="publication-item">
+            <div class="pub-number">C1</div>
+            <div class="pub-authors"><strong>A. Dahiya</strong>, Ying De Li, K.C. Lin</div>
+            <div class="pub-title">Ignition delay time and flame speed validation of a reduced mechanism of toluene reference fuel with multi-alcohols- a CFD approach</div>
+            <div class="pub-venue">21st International Conference on Flow Dynamics (ICFD 2024), Sendai, Japan, Nov 18-20, 2024</div>
+            <div class="pub-meta">
+                <span class="year-badge">2024</span>
+            </div>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-number">C2</div>
+            <div class="pub-authors">Wang Z.J., <strong>A. Dahiya</strong>, K.C. Lin</div>
+            <div class="pub-title">Simulation of ethylene/ammonia laminar opposed diffusion flame: two-dimensional and curtain flow effect</div>
+            <div class="pub-venue">20th International Conference on Flow Dynamics (ICFD 2023), Sendai, Japan, Nov 6-8, 2023</div>
+            <div class="pub-meta">
+                <span class="year-badge">2023</span>
+            </div>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-number">C3</div>
+            <div class="pub-authors"><strong>A. Dahiya</strong>, C.-C. Lin, K.C. Lin</div>
+            <div class="pub-title">Development and validation of a skeletal mechanism for ethylene in a premixed flame</div>
+            <div class="pub-venue">13th Asian Computational Fluid Dynamics (ACFD 2023), Bengaluru, India, Oct 30 - Nov 2, 2023</div>
+            <div class="pub-meta">
+                <span class="year-badge">2023</span>
+            </div>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-number">C4</div>
+            <div class="pub-authors"><strong>A. Dahiya</strong>, K.C. Lin</div>
+            <div class="pub-title">Development and validation of an n-dodecane skeletal mechanism using a hybrid reduction method in a jet stirred reactor</div>
+            <div class="pub-venue">10th International Conference on Fluid Flow, Heat and Mass Transfer (FFHMT 2023), Ottawa, Canada, June 07-09, 2023</div>
+            <div class="pub-meta">
+                <span class="year-badge">2023</span>
+            </div>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-number">C5</div>
+            <div class="pub-authors"><strong>A. Dahiya</strong>, Y-D Li, Z.-J. Wang, Y.-J. Wu, K.C. Lin</div>
+            <div class="pub-title">Ignition delay time and flame speed validation of a reduced n-dodecane mechanism using a hybrid reduction method</div>
+            <div class="pub-venue">14th Asian-Pacific Conference on Combustion (ASPACC 2023), Kaohsiung, Taiwan, May 14-18, 2023</div>
+            <div class="pub-meta">
+                <span class="year-badge">2023</span>
+            </div>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-number">C6</div>
+            <div class="pub-authors"><strong>A. Dahiya</strong>, Chi-Chia Lin, Kuang C. Lin</div>
+            <div class="pub-title">Development of the skeletal mechanism of ethylene for ignition delay and laminar flame speed</div>
+            <div class="pub-venue">45th National Conference on Mechanism, Taiwan ROC, 2021</div>
+            <div class="pub-meta">
+                <span class="year-badge">2021</span>
+            </div>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-number">C7</div>
+            <div class="pub-authors"><strong>A. Dahiya</strong>, S.S Sehgal, H Singh</div>
+            <div class="pub-title">Experimental study of heat transfer analysis of micro channel heat sink through different manifold arrangements</div>
+            <div class="pub-venue">2nd ASTFE International Conference, Las Vegas, Nevada, USA, 2017</div>
+            <div class="pub-meta">
+                <span class="year-badge">2017</span>
+            </div>
+        </div>
+
+    </div>
+
+   <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>聯絡資訊</h4>
+                    <ul>
+                        <li>機械工程學系</li>
+                        <li>國立中正大學</li>
+                        <li>電子郵件： <a href="mailto:anurag@ccu.edu.tw">anurag@ccu.edu.tw</a></li>
+                        <li>電話：(05) 272-0411 分機 33317</li>
+                        <li>研究室：工學院二館 525 室</li>
+                        <li>621301 嘉義縣民雄鄉大學路一段</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>快速連結</h4>
+                    <ul>
+                        <li><a href="research-zh.html">研究計畫</a></li>
+                        <li><a href="team-zh.html">團隊成員</a></li>
+                        <li><a href="publications-zh.html">論文發表</a></li>
+                        <li><a href="https://deptime.ccu.edu.tw/?Lang=en">系所網站</a></li>
+                        <li><a href="https://www.ccu.edu.tw/?Lang=en">學校網站</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>CAE/CFD 求職網站－國際</h4>
+                    <ul>
+                        <li><a href="https://www.indeed.com/jobs?q=cfd+engineer&l=">Indeed</a></li>
+                        <li><a href="https://www.linkedin.com/jobs/search?keywords=Computational%20Fluid%20Dynamics%20%28CFD%29&location=&trk=public_jobs_jobs-search-bar_search-submit&redirect=false&position=1&pageNum=0">LinkedIn</a></li>
+                        <li><a href="https://www.glassdoor.com/Job/cfd-jobs-SRCH_KE0,3.htm">Glassdoor</a></li>
+                        <li><a href="https://www.cfd-online.com/Jobs/">CFD-Online</a></li>
+                        <li><a href="https://www.google.com/search?q=CFD+jobs+mechanical">Google Jobs</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>CAE/CFD 求職網站－台灣／中國</h4>
+                    <ul>
+                        <li><a href="https://www.104.com.tw/jobs/search/?ro=0&keyword=%E7%86%B1%E6%B5%81%20CFD&edu=5&order=1&asc=0&page=1&mode=s">104 人力銀行</a></li>
+                        <li><a href="https://www.1111.com.tw/job-bank/job-index.asp?si=1&ss=s&ks=%e7%86%b1%e6%b5%81%20cfd&page=1">1111 人力銀行</a></li>
+                        <li><a href="https://www.glassdoor.com/Job/china-cfd-jobs-SRCH_IL.0,5_IN48_KO6,9.htm">Glassdoor China</a></li>
+                        <li><a href="https://www.linkedin.com/jobs/search?keywords=%28CFD%29&location=Taipei%2C%20Taiwan&trk=public_jobs_jobs-search-bar_search-submit&redirect=false&position=1&pageNum=0">LinkedIn Taiwan</a></li>
+                        <li><a href="https://tw.indeed.com/jobs?q=+CFD&l=">Indeed Taiwan</a></li>
+                        <li><a href="https://www.careerjet.com.tw/cfd-engineer-jobs.html">CareerJet Taiwan</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 國立中正大學 熱工程與計算實驗室。版權所有。</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

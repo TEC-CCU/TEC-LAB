@@ -2,12 +2,16 @@
 import { createStore } from "./calendar-store.js";
 
 const $ = id => document.getElementById(id);
-const TYPES = { class: "Class", meeting: "Meeting", lab: "Lab work", leave: "Leave / Away", other: "Other" };
+const ZH = document.documentElement.lang === "zh-Hant";
+const t = (en, zh) => ZH ? zh : en;   // English page text, Chinese page text
+const TYPES = ZH
+    ? { class: "上課", meeting: "會議", lab: "實驗室工作", leave: "請假／外出", other: "其他" }
+    : { class: "Class", meeting: "Meeting", lab: "Lab work", leave: "Leave / Away", other: "Other" };
 const DAY = 86400000;
 const toMs = s => Date.parse(s + "T00:00:00Z");
 const toStr = ms => new Date(ms).toISOString().slice(0, 10);
 const addDays = (s, n) => toStr(toMs(s) + n * DAY);
-const nice = (s, opts) => new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", ...opts }).format(toMs(s));
+const nice = (s, opts) => new Intl.DateTimeFormat(ZH ? "zh-TW" : "en-GB", { timeZone: "UTC", ...opts }).format(toMs(s));
 const todayStr = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
 let selected = todayStr();
@@ -51,7 +55,7 @@ function render() {
         c.classList.toggle("today", day === today);
         c.classList.toggle("sel", day === selected);
         c.setAttribute("aria-pressed", day === selected);
-        c.setAttribute("aria-label", `${nice(day, { day: "numeric", month: "long" })}, ${list.length} schedule${list.length === 1 ? "" : "s"}`);
+        c.setAttribute("aria-label", nice(day, { day: "numeric", month: "long" }) + t(`, ${list.length} schedule${list.length === 1 ? "" : "s"}`, `，${list.length} 個行程`));
         c.append(el("span", "num", Number(day.slice(8))));
         const shown = list.length > 3 ? 2 : 3;
         for (const e of list.slice(0, shown)) c.append(el("span", `chip t-${e.type}`, `${e.name}: ${e.title}`));
@@ -69,37 +73,37 @@ function renderDay() {
     const items = eventsOn(selected).map(e => {
         const box = el("div", "item");
         box.append(el("span", `tag t-${e.type}`, TYPES[e.type]), el("strong", "", e.title), el("p", "", e.name));
-        let when = e.from ? `${e.from}–${e.to}` : "All day";
-        if (e.end > e.start) when += `, ${nice(e.start, { day: "numeric", month: "short" })} to ${nice(e.end, { day: "numeric", month: "short" })}`;
-        if (e.until) when += `, every week until ${nice(e.until, { day: "numeric", month: "short", year: "numeric" })}`;
+        let when = e.from ? `${e.from}–${e.to}` : t("All day", "全天");
+        if (e.end > e.start) when += t(", ", "，") + nice(e.start, { day: "numeric", month: "short" }) + t(" to ", " 至 ") + nice(e.end, { day: "numeric", month: "short" });
+        if (e.until) when += t(", every week until ", "，每週重複至 ") + nice(e.until, { day: "numeric", month: "short", year: "numeric" });
         box.append(el("p", "", when));
         if (canEdit(e)) {
-            const edit = el("button", "b", "Edit"), del = el("button", "b b-danger", "Delete");
+            const edit = el("button", "b", t("Edit", "編輯")), del = el("button", "b b-danger", t("Delete", "刪除"));
             edit.onclick = () => openForm(e);
             del.onclick = async () => {
                 if (del.dataset.sure !== "1") {
                     del.dataset.sure = "1";
-                    del.textContent = e.until ? "Delete all weeks?" : "Really delete?";
+                    del.textContent = e.until ? t("Delete all weeks?", "刪除所有週次？") : t("Really delete?", "確定刪除？");
                     return;
                 }
                 del.disabled = true;
                 try { await store.remove(e.id); notice(""); }
-                catch (err) { console.error(err); notice("Could not delete the schedule. Please try again."); render(); }
+                catch (err) { console.error(err); notice(t("Could not delete the schedule. Please try again.", "無法刪除行程，請再試一次。")); render(); }
             };
             box.append(edit, del);
         }
         return box;
     });
-    $("dayList").replaceChildren(...(items.length ? items : [el("p", "muted", "No schedule on this day.")]));
+    $("dayList").replaceChildren(...(items.length ? items : [el("p", "muted", t("No schedule on this day.", "這一天沒有行程。"))]));
 }
 
 function renderUser() {
     $("login").hidden = !!user;
     $("logout").hidden = !user;
     $("add").hidden = !user?.approved;
-    $("who").textContent = user?.approved ? `Hello, ${user.name}` : "";
-    if (user?.failed) notice("Could not check your membership. Please reload the page and try again.");
-    else if (user && !user.approved) notice(`${user.email} is not on the lab member list yet. Please ask Dr. Dahiya to add it.`);
+    $("who").textContent = user?.approved ? t("Hello, ", "您好，") + user.name : "";
+    if (user?.failed) notice(t("Could not check your membership. Please reload the page and try again.", "無法確認您的成員身分，請重新整理頁面後再試一次。"));
+    else if (user && !user.approved) notice(user.email + t(" is not on the lab member list yet. Please ask Dr. Dahiya to add it.", " 尚未列入實驗室成員名單，請聯絡 Dr. Dahiya 新增。"));
     else notice("");
     render();
 }
@@ -110,14 +114,14 @@ function syncForm() {
     if (f.weekly.checked) f.end.value = f.start.value;
     $("timeBox").hidden = allDay;
     $("endBox").hidden = !allDay || f.weekly.checked;
-    $("startLbl").textContent = $("endBox").hidden ? "Date" : "First day";
+    $("startLbl").textContent = $("endBox").hidden ? t("Date", "日期") : t("First day", "第一天");
     $("untilBox").hidden = !f.weekly.checked;
 }
 function openForm(e) {
     editing = e || null;
     form.reset();
     $("err").textContent = "";
-    $("dlgTitle").textContent = e ? "Edit schedule" : "Add schedule";
+    $("dlgTitle").textContent = e ? t("Edit schedule", "編輯行程") : t("Add schedule", "新增行程");
     f.title.value = e?.title ?? "";
     f.type.value = e?.type ?? "class";
     f.start.value = e?.start ?? selected;
@@ -138,13 +142,13 @@ function readForm() {
     d.to = allDay ? "" : f.to.value.slice(0, 5);
     d.until = weekly ? f.until.value : "";
     d.last = d.until || d.end;
-    if (!d.title) return "Please write a title.";
-    if (!d.start || !d.end || (weekly && !d.until)) return "Please choose the date.";
-    if ([d.start, d.last].some(x => x.length !== 10 || x < "2000-01-01")) return "Please check the year.";
-    if (d.end < d.start) return "The last day is before the first day.";
-    if (weekly && d.until < d.start) return "\"Repeat until\" is before the date.";
-    if (!allDay && (!d.from || !d.to)) return "Please choose the time.";
-    if (!allDay && d.to <= d.from) return "The end time must be after the start time.";
+    if (!d.title) return t("Please write a title.", "請填寫標題。");
+    if (!d.start || !d.end || (weekly && !d.until)) return t("Please choose the date.", "請選擇日期。");
+    if ([d.start, d.last].some(x => x.length !== 10 || x < "2000-01-01")) return t("Please check the year.", "請檢查年份。");
+    if (d.end < d.start) return t("The last day is before the first day.", "最後一天早於第一天。");
+    if (weekly && d.until < d.start) return t("\"Repeat until\" is before the date.", "「重複至」早於開始日期。");
+    if (!allDay && (!d.from || !d.to)) return t("Please choose the time.", "請選擇時間。");
+    if (!allDay && d.to <= d.from) return t("The end time must be after the start time.", "結束時間必須晚於開始時間。");
     return d;
 }
 
@@ -163,7 +167,7 @@ form.onsubmit = async ev => {
         if (month !== d.start.slice(0, 7)) goTo(d.start.slice(0, 7)); else render();
     } catch (e) {
         console.error(e);
-        $("err").textContent = "Could not save. Please check your internet connection and try again.";
+        $("err").textContent = t("Could not save. Please check your internet connection and try again.", "無法儲存，請檢查網路連線後再試一次。");
     } finally { $("save").disabled = false; }
 };
 $("cancel").onclick = () => $("dlg").close();
@@ -187,7 +191,7 @@ function watch() {
     stopWatch();
     if (!store) return;
     stopWatch = store.watch(gridStart(), list => { events = list; render(); },
-        e => { console.error(e); notice("Could not load the calendar. Please reload the page."); });
+        e => { console.error(e); notice(t("Could not load the calendar. Please reload the page.", "無法載入行事曆，請重新整理頁面。")); });
 }
 
 const store = createStore();
@@ -200,10 +204,10 @@ if (store) {
         catch (e) {
             if (["auth/popup-closed-by-user", "auth/cancelled-popup-request"].includes(e.code)) return;
             console.error(e);
-            notice(e.code === "auth/popup-blocked" ? "Your browser blocked the login window. Please allow pop-ups for this site." : "Login did not work. Please try again.");
+            notice(e.code === "auth/popup-blocked" ? t("Your browser blocked the login window. Please allow pop-ups for this site.", "瀏覽器封鎖了登入視窗，請允許本網站的彈出式視窗。") : t("Login did not work. Please try again.", "登入失敗，請再試一次。"));
         }
     };
     $("logout").onclick = () => store.logout();
 } else {
-    notice("The calendar is being set up. Please come back soon.");
+    notice(t("The calendar is being set up. Please come back soon.", "行事曆設定中，請稍後再來。"));
 }

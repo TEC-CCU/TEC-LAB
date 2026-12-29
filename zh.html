@@ -4,8 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>熱工程與計算實驗室 - TEC Lab</title>
-    <meta name="description" content="國立中正大學機械工程學系熱工程與計算實驗室 (TEC Lab)，研究燃燒化學動力學、熱管理、電池熱管理與計算流體力學，歡迎碩士與博士生加入。">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="alternate" hreflang="en" href="https://tec-ccu.github.io/TEC-LAB/index.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://tec-ccu.github.io/TEC-LAB/zh.html">
+    <meta name="description" content="國立中正大學熱工程與計算實驗室 (TEC Lab)，由 Dr. Anurag Dahiya 主持，研究燃燒、化學動力學、熱管理與計算流體力學 (CFD)。">
+    <meta property="og:title" content="熱工程與計算實驗室 - TEC Lab">
+    <meta property="og:description" content="國立中正大學熱工程與計算實驗室 (TEC Lab)，由 Dr. Anurag Dahiya 主持，研究燃燒、化學動力學、熱管理與計算流體力學 (CFD)。">
+    <meta property="og:type" content="website">
+        <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -403,106 +408,141 @@
 <body>
     <nav>
         <div class="nav-container">
-            <div class="logo"><img src="tec-logo.png" alt="TEC Logo" class="logo-img">TEC Lab</div>
-            <ul class="nav-links">
-                <li><a href="#research">研究領域</a></li>
-                <li><a href="#join">加入我們</a></li>
-                <li><a href="publications.html">論文發表</a></li>
-                <li><a href="calendar.html">行事曆</a></li>
+                <div class="logo"><img src="tec-logo.png" alt="TEC 標誌" class="logo-img">TEC Lab</div>            <ul class="nav-links">
+                <li><a href="zh.html">首頁</a></li>
+                <li><a href="research-zh.html">研究</a></li>
+                <li><a href="team-zh.html">團隊</a></li>
+                <li><a href="publications-zh.html">論文發表</a></li>
+                <li><a href="calendar-zh.html">行事曆</a></li>
                 <li><a href="#contact">聯絡資訊</a></li>
                 <li><a href="index.html" lang="en">English</a></li>
             </ul>
         </div>
     </nav>
 
-    <section class="hero">
-        <img src="tec-logo.png" alt="TEC Lab Logo" class="hero-logo">
+    <section class="hero" id="home">
+        <img src="tec-logo.png" alt="TEC Lab 標誌" class="hero-logo">
         <h1>熱工程與計算實驗室</h1>
         <p>以計算模擬推動工程進步</p>
         <div class="hero-buttons">
-            <a href="#research" class="btn btn-primary">研究領域</a>
-            <a href="#join" class="btn btn-secondary">加入我們</a>
+            <a href="research-zh.html" class="btn btn-primary">研究介紹</a>
+            <a href="#contact" class="btn btn-secondary">加入我們</a>
         </div>
     </section>
 
     <div class="container" id="research">
         <h2 class="section-title">研究領域</h2>
         <p class="section-subtitle">以計算與實驗方法解決熱流問題</p>
+        
         <div class="research-grid">
-            <div class="research-card" style="cursor:default">
-                <div class="research-icon">🔥</div>
-                <h3>化學動力學與燃燒</h3>
-                <p>建立燃料燃燒過程與化學反應機理的計算模型，應用於能源領域。</p>
-            </div>
-            <div class="research-card" style="cursor:default">
-                <div class="research-icon">❄️</div>
-                <h3>熱管理</h3>
-                <p>電子、汽車與工業設備之冷卻系統設計與最佳化，例如微流道散熱器。</p>
-            </div>
-            <div class="research-card" style="cursor:default">
-                <div class="research-icon">🔋</div>
-                <h3>電池熱管理</h3>
-                <p>電動車鋰離子電池與固態電池的冷卻技術，以及人工智慧熱控制。</p>
-            </div>
+            <a href="research-zh.html" style="text-decoration: none; color: inherit;">
+                <div class="research-card">
+                    <div class="research-icon">🔥</div>
+                    <h3>化學動力學與燃燒</h3>
+                    <p>針對能源應用，建立燃料燃燒過程與化學反應機制的先進計算模型。</p>
+                </div>
+            </a>
+            
+            <a href="research-zh.html" style="text-decoration: none; color: inherit;">
+                <div class="research-card">
+                    <div class="research-icon">❄️</div>
+                    <h3>熱管理</h3>
+                    <p>電子、汽車與工業設備冷卻系統的設計與最佳化。</p>
+                </div>
+            </a>
+
+            <a href="research-zh.html#battery" style="text-decoration: none; color: inherit;">
+                <div class="research-card">
+                    <div class="research-icon">🔋</div>
+                    <h3>電池熱管理</h3>
+                    <p>電動車鋰離子電池與固態電池的冷卻技術，以及人工智慧驅動的熱控制。</p>
+                </div>
+            </a>
         </div>
-        <p style="text-align:center"><a href="research.html" style="color:var(--primary-hover);font-weight:600">查看研究計畫（英文）→</a></p>
     </div>
 
     <section class="news-section">
         <div class="container">
             <h2 class="section-title">最新消息</h2>
-            <p class="section-subtitle">近期發表的論文</p>
+            <p class="section-subtitle">實驗室近期成果與動態</p>
+            
             <div class="news-grid">
                 <div class="news-card">
-                    <div class="news-date">2027 年 2 月</div>
-                    <h4>論文刊登於 Journal of Power Sources</h4>
-                    <p>電動車電池熱管理回顧論文，內容從傳統冷卻到人工智慧熱控制，涵蓋鋰離子電池與固態電池（第 700 卷）。</p>
+                    <div class="news-date">2027 年 2 月號</div>
+                    <h4>新論文刊登於 Journal of Power Sources</h4>
+                    <p>「Evolution of battery thermal management for electric vehicles: From conventional cooling to AI-driven thermal control for lithium-ion and emerging solid-state batteries」刊登於第 700 卷，作者為 A.Y. Kebede、M. Jiren、A. Dahiya 與 H.-C. Lim。</p>
                     <p style="margin-top:0.75rem"><a href="https://doi.org/10.1016/j.jpowsour.2026.241872" style="color:var(--primary-hover);font-weight:600" target="_blank" rel="noopener">閱讀論文 →</a></p>
                 </div>
                 <div class="news-card">
-                    <div class="news-date">2026 年</div>
-                    <h4>論文刊登於 Fuel</h4>
-                    <p>以計算流體力學研究乙烯／氨／氫非預混火焰中的 C–N–H 化學、多環芳香烴成長與碳煙生成（第 423 卷）。</p>
+                    <div class="news-date">2026</div>
+                    <h4>新論文刊登於 Fuel</h4>
+                    <p>「C–N–H chemistry, PAH growth and soot formation in non-premixed flames of ethylene/ammonia/hydrogen: A CFD study」刊登於第 423 卷，作者為 A. Dahiya、Z.-J. Wang 與 K.C. Lin。</p>
                     <p style="margin-top:0.75rem"><a href="https://doi.org/10.1016/j.fuel.2026.138737" style="color:var(--primary-hover);font-weight:600" target="_blank" rel="noopener">閱讀論文 →</a></p>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2026 年 9 月</div>
+                    <h4>新進碩士生</h4>
+                    <p>Vishal Dnyaneshwar Kekan 加入本實驗室，就讀智慧製造碩士學程（INTENSE Program）。</p>
+                    <p style="margin-top:0.75rem"><a href="team-zh.html" style="color:var(--primary-hover);font-weight:600">認識團隊 →</a></p>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2025</div>
+                    <h4>論文刊登於 International Journal of Chemical Kinetics</h4>
+                    <p>以類神經網路輔助簡化的正十二烷反應機制，可預測擴散火焰中的芳香烴與碳煙。</p>
+                    <p style="margin-top:0.75rem"><a href="https://doi.org/10.1002/kin.21775" style="color:var(--primary-hover);font-weight:600" target="_blank" rel="noopener">閱讀論文 →</a></p>
                 </div>
             </div>
         </div>
     </section>
 
     <div class="container">
-        <h2 class="section-title">主持人</h2>
-        <p class="section-subtitle">熱工程與計算實驗室</p>
-        <div class="pi-container">
-            <img src="anurag.jpg" alt="Dr. Anurag Dahiya" class="pi-photo">
-            <div class="pi-bio">
-                <h3 style="font-size:1.5rem;margin-bottom:0.5rem">Dr. Anurag Dahiya</h3>
-                <p style="color:var(--text-secondary);margin-bottom:1rem">國立中正大學機械工程學系 助理教授<br>國立清華大學工程與系統科學系 博士</p>
-                <p style="color:var(--text-secondary)">研究專長為燃料燃燒化學動力學與熱交換器之熱流設計，結合詳細反應機理與高擬真模擬，提升能源與熱系統的效率、性能與安全。</p>
-            </div>
+        <h2 class="section-title">關於實驗室</h2>
+        <p class="section-subtitle">培育新一代 CAE/CFD 工程師</p>
+        
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+                熱工程與計算實驗室 (TEC Lab) 運用計算與實驗工具研究熱流問題，重點包括化學動力學、冷卻系統、複雜流體與先進能源應用。我們培育碩士與博士生成為優秀的 CAE/CFD 工程師，為投入汽車、航太、電子與能源產業做好準備。
+            </p>
+            <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+                我們歡迎碩士與博士研究生加入。碩士生通常以 2 年完成學位，著重應用研究並培養扎實的計算能力；博士生進行 3 至 4 年的進階研究，為熱流科學領域提出原創方法並發表論文。
+            </p>
+            <p style="font-size: 1.125rem; color: var(--text-secondary);">
+                畢業生具備業界常用 CFD 軟體（ANSYS、COMSOL、OpenFOAM）的實作經驗，並接觸人工智慧與機器學習等新興技術，為產業界與學術界的職涯做好充分準備。
+            </p>
         </div>
     </div>
 
-    <section class="news-section" id="join">
-        <div class="container" style="max-width:900px">
-            <h2 class="section-title">加入我們</h2>
-            <p class="section-subtitle">歡迎對熱流工程有興趣的碩士與博士生</p>
-            <div class="news-grid">
-                <div class="news-card">
-                    <h4>實驗室提供</h4>
-                    <ul style="padding-left:1.25rem">
-                        <li>ANSYS、COMSOL、OpenFOAM 等軟體實作經驗</li>
-                        <li>在國際期刊發表論文的機會</li>
-                        <li>碩士約 2 年、博士約 3 至 4 年的完整訓練</li>
-                    </ul>
-                </div>
-                <div class="news-card">
-                    <h4>申請方式</h4>
-                    <p>請將履歷、成績單與研究興趣簡述寄至 <a href="mailto:anurag@ccu.edu.tw" style="color:var(--primary-hover);font-weight:600">anurag@ccu.edu.tw</a>。</p>
-                    <p style="margin-top:0.5rem">秋季入學：1 月至 5 月<br>春季入學：8 月至 11 月</p>
-                </div>
+    <div class="container" id="team">
+        <h2 class="section-title">實驗室主持人</h2>
+        <p class="section-subtitle">帶領熱工程與計算實驗室
+      </p>
+
+        <div class="pi-container">
+            <img src="anurag.jpg" alt="Dr. Anurag Dahiya" class="pi-photo">
+            <div class="pi-bio">
+                <h3 style="font-size:1.5rem;margin-bottom:0.5rem;color:var(--text-primary)">Dr. Anurag Dahiya</h3>
+                <p style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                    機械工程學系 助理教授<br>
+                    國立中正大學
+                </p>
+                <p style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                    Dr. Anurag Dahiya 的研究專長為燃料燃燒的化學動力學與熱交換器的熱流設計。他結合詳細反應機制與高擬真模擬，提升現代能源與熱系統的效率、性能與安全性。
+                </p>
+                <p style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                     <strong>熱工程與計算實驗室</strong> 研究基礎與應用熱工程問題，與發電、運輸及先進能源技術的實際應用密切相關。團隊重視嚴謹的建模與仔細的驗證，並發展可供產業運用的實用設計準則。
+                </p>
+                <p style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                    Dr. Dahiya 於國立清華大學工程與系統科學系取得博士學位，專攻熱流科學以及燃燒與熱傳系統的計算分析。在國立中正大學，他致力於培育學生成為獨立的研究人員與優秀的 CAE/CFD 工程師，兼具扎實的理論與模擬基礎。
+                </p>
+                <p style="font-size: 1rem; color: var(--text-secondary);">
+                    <strong>電子郵件：</strong> <a href="mailto:anurag@ccu.edu.tw" style="color: var(--primary-color); text-decoration: none;">anurag@ccu.edu.tw</a><br>
+                    <strong>電話：</strong> (05) 272-0411 分機 33317<br>
+                    <strong>研究室：</strong> 621301 嘉義縣民雄鄉大學路一段 工學院二館 525 室<br>
+                    <strong>Google 學術搜尋：</strong> <a href="https://scholar.google.com/citations?hl=en&user=JCFPK8YAAAAJ&view_op=list_works&sortby=pubdate" style="color: var(--primary-color); text-decoration: none;">Anurag Dahiya – Google 學術搜尋</a>
+                </p>
             </div>
         </div>
-    </section>
+    </div>
 
     <footer id="contact">
         <div class="footer-content">
@@ -512,7 +552,7 @@
                     <ul>
                         <li>機械工程學系</li>
                         <li>國立中正大學</li>
-                        <li>電子郵件：<a href="mailto:anurag@ccu.edu.tw">anurag@ccu.edu.tw</a></li>
+                        <li>電子郵件： <a href="mailto:anurag@ccu.edu.tw">anurag@ccu.edu.tw</a></li>
                         <li>電話：(05) 272-0411 分機 33317</li>
                         <li>研究室：工學院二館 525 室</li>
                         <li>621301 嘉義縣民雄鄉大學路一段</li>
@@ -522,9 +562,9 @@
                 <div class="footer-section">
                     <h4>快速連結</h4>
                     <ul>
-                        <li><a href="research.html">研究計畫</a></li>
-                        <li><a href="team.html">團隊成員</a></li>
-                        <li><a href="publications.html">論文發表</a></li>
+                        <li><a href="research-zh.html">研究計畫</a></li>
+                        <li><a href="team-zh.html">團隊成員</a></li>
+                        <li><a href="publications-zh.html">論文發表</a></li>
                         <li><a href="https://deptime.ccu.edu.tw/?Lang=en">系所網站</a></li>
                         <li><a href="https://www.ccu.edu.tw/?Lang=en">學校網站</a></li>
                     </ul>
@@ -555,9 +595,22 @@
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; 2026 國立中正大學 熱工程與計算實驗室 (TEC Lab)</p>
+                <p>© 2026 國立中正大學 熱工程與計算實驗室。版權所有。</p>
             </div>
         </div>
     </footer>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
