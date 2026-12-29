@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calendar - TEC Lab</title>
     <meta name="description" content="Schedule of the Thermal Engineering and Computing Lab, National Chung Cheng University.">
-    <link rel="icon" type="image/png" href="tec-logo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <style>
         :root {
             --primary-color: #0891b2;
@@ -61,7 +65,7 @@
         }
 
         .logo-img {
-            height: 40px;
+            height: 52px;
             width: auto;
             vertical-align: middle;
         }
@@ -221,6 +225,8 @@
             .chip { font-size: 0; width: 70%; height: 6px; padding: 0; background: var(--fg); flex-shrink: 0; }
             .more { font-size: 0.7rem; padding: 0; line-height: 1; }
         }
+        .logo { white-space: nowrap; }
+        @media (max-width: 768px) { .logo-img { height: 44px; } }
     </style>
 </head>
 <body>

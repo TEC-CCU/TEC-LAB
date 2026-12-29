@@ -8,7 +8,11 @@
     <meta property="og:title" content="Team - TEC Lab">
     <meta property="og:description" content="Meet the TEC Lab team at National Chung Cheng University, and learn how to join as an MS or PhD student.">
     <meta property="og:type" content="website">
-    <link rel="icon" type="image/png" href="tec-logo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <style>
         :root {
             --primary-color: #0891b2;
@@ -54,7 +58,7 @@
             flex-wrap: wrap;
         }
 
-        .logo { font-size: 1.25rem; font-weight: 700; color: var(--primary-color); display: flex; align-items: center; gap: 0.3rem; } .logo-img { height: 40px; width: auto; vertical-align: middle; }
+        .logo { font-size: 1.25rem; font-weight: 700; color: var(--primary-color); display: flex; align-items: center; gap: 0.3rem; } .logo-img { height: 52px; width: auto; vertical-align: middle; }
 
         .nav-links {
             display: flex;
@@ -319,6 +323,8 @@
             .tab-btn { padding: 0.75rem 1rem; font-size: 0.95rem; flex: 1; text-align: center; }
             .tabs-container { margin-top: -1.5rem; }
         }
+        .logo { white-space: nowrap; }
+        @media (max-width: 768px) { .logo-img { height: 44px; } }
     </style>
 </head>
 <body>
