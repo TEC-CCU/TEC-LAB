@@ -138,14 +138,8 @@ if (store) {
         else notice("");
         render();
         if (!items.length) $("empty").hidden = false;
+        // "Add activity photos" on the Members page links here with #add.
+        if (u?.approved && location.hash === "#add") { history.replaceState(null, "", location.pathname); $("add").click(); }
     });
-    $("login").onclick = async () => {
-        try { await store.login(); }
-        catch (e) {
-            if (["auth/popup-closed-by-user", "auth/cancelled-popup-request"].includes(e.code)) return;
-            console.error(e);
-            notice(e.code === "auth/popup-blocked" ? t("Your browser blocked the login window. Please allow pop-ups for this site.", "瀏覽器封鎖了登入視窗，請允許本網站的彈出式視窗。") : t("Login did not work. Please try again.", "登入失敗，請再試一次。"));
-        }
-    };
     $("logout").onclick = () => store.logout();
 } else $("empty").hidden = false;

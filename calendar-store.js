@@ -1,7 +1,7 @@
 // Login and storage for the lab calendar (Google Firebase).
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, orderBy, limit, getDocs, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, orderBy, limit, getDocs, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 export function createStore() {
@@ -61,6 +61,8 @@ export function createStore() {
         fixAttendance: (id, { start, end, month }) => updateDoc(doc(attendance, id),
             { start: Timestamp.fromMillis(start), end: end === null ? null : Timestamp.fromMillis(end), month, edited: true }),
         removeAttendance: id => deleteDoc(doc(attendance, id)),
-        listMembers: async () => (await getDocs(collection(db, "members"))).docs.map(d => d.data())
+        listMembers: async () => (await getDocs(collection(db, "members"))).docs.map(d => ({ ...d.data(), email: d.id })),
+        saveMember: (email, data) => setDoc(doc(db, "members", email), data),
+        removeMember: email => deleteDoc(doc(db, "members", email))
     };
 }

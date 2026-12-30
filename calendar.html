@@ -186,7 +186,7 @@
         .loginBar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; background: #fff7ed; border: 2px solid #f97316; border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
         .loginBar strong { display: block; font-size: 1.1rem; }
         .loginBar p { color: #7c2d12; font-size: 0.95rem; }
-        .cal .loginBar .b { display: flex; align-items: center; gap: 0.6rem; min-height: 50px; padding: 0.5rem 1.75rem; font-size: 1.1rem; }
+        .cal .loginBar .b { text-decoration: none; display: flex; align-items: center; gap: 0.6rem; min-height: 50px; padding: 0.5rem 1.75rem; font-size: 1.1rem; }
         .board { border-radius: 16px; overflow: hidden; background: white; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12); }
         .top { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; background: #0e7490; color: white; padding: 1rem 1.25rem; }
         .top > div { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
@@ -266,7 +266,7 @@
         .logo { white-space: nowrap; }
         @media (max-width: 768px) { .logo-img { height: 44px; } }
     </style>
-    <link rel="stylesheet" href="wide.css?v=3">
+    <link rel="stylesheet" href="wide.css?v=4">
 </head>
 <body>
     <nav>
@@ -280,6 +280,7 @@
                 <li><a href="activities.html">Activities</a></li>
                 <li><a href="calendar.html">Calendar</a></li>
                 <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="members.html" class="nav-members">Members</a></li>
                 <li><a href="calendar-zh.html" lang="zh-Hant">中文</a></li>
             </ul>
         </div>
@@ -295,12 +296,12 @@
         <section class="loginBar" id="loginBar" hidden>
             <div>
                 <strong>Are you a lab member?</strong>
-                <p>Log in with your Google account to add your schedule.</p>
+                <p>Log in on the Members page to add your schedule.</p>
             </div>
-            <button type="button" class="b b-main" id="login">
+            <a class="b b-main" id="login" href="members.html">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
                 Member login
-            </button>
+            </a>
         </section>
         <div class="layout">
             <section class="board">
@@ -314,7 +315,7 @@
                     </div>
                     <div>
                         <span id="who"></span>
-                        <a class="b" id="attendance" href="attendance.html" hidden>Attendance</a>
+                        <a class="b" id="toMembers" href="members.html" hidden>Members page</a>
                         <button type="button" class="b b-main" id="add" hidden>Add schedule</button>
                         <button type="button" class="b" id="logout" hidden>Log out</button>
                     </div>
@@ -406,7 +407,7 @@
                         <li><a href="team.html#join">Join Us</a></li>
                         <li><a href="activities.html">Activities</a></li>
                         <li><a href="calendar.html">Calendar</a></li>
-                        <li><a href="attendance.html">Attendance (members)</a></li>
+                        <li><a href="members.html">Members</a></li>
                         <li><a href="https://deptime.ccu.edu.tw/?Lang=en">Department Website</a></li>
                         <li><a href="https://www.ccu.edu.tw/?Lang=en">University Website</a></li>
                     </ul>
@@ -446,6 +447,6 @@
         </div>
     </footer>
 
-    <script type="module" src="calendar.js?v=3"></script>
+    <script type="module" src="calendar.js?v=4"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
-// Lab attendance page. Private: members see only their own records, an admin sees all.
+// Members page: the one login of the site, attendance, coming schedules and (for an admin) the member list.
+// Attendance is private: members see only their own records, an admin sees all.
 // Check-in and check-out times are set by Google's server, not by the phone or PC.
-import { createStore } from "./calendar-store.js?v=3";
+import { createStore } from "./calendar-store.js?v=4";
 
 // Lab policy: option A starts at 9:00, option B at 10:00 ("hours" field in a member's Firestore document).
 // Without that field, 10:00 is used. Arriving up to GRACE minutes after the start is not late.
@@ -117,6 +118,20 @@ function renderNow() {
     $("forgot").textContent = old.length ? t("No check-out on ", "未簽退日期：") + old.map(r => shortDay(dayOf(r.start))).join(t(", ", "、")) + t(". Please tell Dr. Dahiya the time you left.", "。請告知 Dr. Dahiya 您離開的時間。") : "";
 }
 
+const TYPES = { class: t("Class", "上課"), meeting: t("Meeting", "會議"), lab: t("Lab work", "實驗室工作"), leave: t("Leave / Away", "請假／外出"), other: t("Other", "其他") };
+function renderUpcoming() {
+    const today = dayOf(Date.now()), list = [], seen = new Set();
+    for (let i = 0; i <= 14; i++) {
+        const day = dayOf(Date.now() + i * DAY * MIN);
+        for (const e of events.filter(e => !seen.has(e.id) && happensOn(e, day)).sort((a, b) => a.from.localeCompare(b.from))) { seen.add(e.id); list.push([e, day]); }
+    }
+    $("upcoming").replaceChildren(...(list.length ? list.slice(0, 8).map(([e, day]) => {
+        const box = el("div", `item t-${e.type}`);
+        box.append(el("span", "tag", TYPES[e.type] ?? ""), el("strong", "", e.title), el("p", "", `${day === today ? t("Today", "今天") : shortDay(day)}${e.from ? ` ${e.from}–${e.to}` : ""} · ${e.name}`));
+        return box;
+    }) : [el("p", "muted", t("Nothing in the next two weeks.", "未來兩週沒有行程。"))]));
+}
+
 function row(cells, head) {
     const tr = el("tr");
     for (const c of cells) { const td = el(head ? "th" : "td"); if (c instanceof Node) td.append(c); else td.textContent = c; tr.append(td); }
@@ -126,6 +141,8 @@ function row(cells, head) {
 function render() {
     if (!user?.approved) return;
     renderNow();
+    renderUpcoming();
+    renderPeople();
     const [y, m] = month.split("-");
     $("monthTitle").textContent = nice(`${y}-${m}-01`, { month: "long", year: "numeric" });
     $("next").disabled = month >= dayOf(Date.now()).slice(0, 7);
@@ -168,6 +185,52 @@ function render() {
     for (const id of ["nameHead", "editHead"]) $(id).hidden = !user.admin;
     $("rowsEmpty").hidden = shown.length > 0;
 }
+
+// ---- Member list (admin)
+function renderPeople() {
+    $("peopleBox").hidden = !user.admin;
+    $("people").replaceChildren(...[...members].sort((a, b) => String(a.name).localeCompare(String(b.name))).map(p =>
+        row([p.name ?? "", p.email, p.hours ?? "–", p.role === "admin" ? t("Admin", "管理員") : t("Member", "成員"), button("b", t("Edit", "編輯"), () => openMember(p))])));
+}
+const mf = $("mForm").elements;
+let member = null;
+async function loadMembers() { const u = user, list = await store.listMembers(); if (user === u) { members = list; render(); } }
+function openMember(p) {
+    member = p ?? null;
+    const me = p?.email === user.email.toLowerCase();
+    $("mErr").textContent = "";
+    $("mTitle").textContent = p ? t("Edit member", "編輯成員") : t("Add member", "新增成員");
+    mf.name.value = p?.name ?? "";
+    mf.email.value = p?.email ?? "";
+    mf.email.disabled = !!p;
+    mf.hours.value = p?.hours ?? "";
+    mf.admin.checked = p?.role === "admin";
+    mf.admin.disabled = me;
+    $("mDel").hidden = !p || me;
+    $("mDel").textContent = t("Remove", "移除");
+    delete $("mDel").dataset.sure;
+    $("mDlg").showModal();
+}
+$("addMember").onclick = () => openMember();
+$("mCancel").onclick = () => $("mDlg").close();
+$("mForm").onsubmit = async ev => {
+    ev.preventDefault();
+    const name = mf.name.value.trim(), email = mf.email.value.trim().toLowerCase();
+    $("mErr").textContent = !name ? t("Please write the name.", "請填寫姓名。")
+        : !/^[^@\s\/]+@[^@\s\/]+\.[^@\s\/]+$/.test(email) ? t("Please check the email address.", "請檢查電子郵件地址。")
+        : !member && members.some(p => p.email === email) ? t("This email is already on the list.", "此電子郵件已在名單中。") : "";
+    if ($("mErr").textContent) return;
+    const data = { name };
+    if (mf.hours.value) data.hours = mf.hours.value;
+    if (mf.admin.checked) data.role = "admin";
+    try { await store.saveMember(email, data); await loadMembers(); $("mDlg").close(); }
+    catch (e) { console.error(e); $("mErr").textContent = t("Could not save. Please try again.", "無法儲存，請再試一次。"); }
+};
+$("mDel").onclick = async () => {
+    if (!$("mDel").dataset.sure) { $("mDel").dataset.sure = "1"; $("mDel").textContent = t("Really remove?", "確定移除？"); return; }
+    try { await store.removeMember(member.email); await loadMembers(); $("mDlg").close(); }
+    catch (e) { console.error(e); $("mErr").textContent = t("Could not remove. Please try again.", "無法移除，請再試一次。"); }
+};
 
 // ---- Corrections (admin)
 const form = $("form"), f = form.elements;
@@ -257,9 +320,9 @@ if (store) {
         if (!u) return;
         stops.push(store.watchOpen(u.admin ? null : u.uid, list => { open = list; render(); }, failed));
         watchMonth();
-        if (u.admin) try { const list = await store.listMembers(); if (user === u) { members = list; render(); } } catch (e) { console.error(e); }
+        if (u.admin) try { await loadMembers(); } catch (e) { console.error(e); }
     });
-    setInterval(() => { if (!$("dlg").open && document.activeElement !== $("who2")) render(); }, 30000);
+    setInterval(() => { if (!$("dlg").open && !$("mDlg").open && document.activeElement !== $("who2")) render(); }, 30000);
     $("login").onclick = async () => {
         try { await store.login(); }
         catch (e) {

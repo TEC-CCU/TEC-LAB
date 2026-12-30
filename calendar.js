@@ -183,7 +183,7 @@ function renderTypes() {
 function renderUser() {
     $("loginBar").hidden = !!user;
     $("logout").hidden = !user;
-    $("add").hidden = $("attendance").hidden = !user?.approved;
+    $("add").hidden = $("toMembers").hidden = !user?.approved;
     $("who").textContent = user?.approved ? t("Hello, ", "您好，") + user.name : "";
     if (user?.failed) notice(t("Could not check your membership. Please reload the page and try again.", "無法確認您的成員身分，請重新整理頁面後再試一次。"));
     else if (user && !user.approved) notice(user.email + t(" is not on the lab member list yet. Please ask Dr. Dahiya to add it.", " 尚未列入實驗室成員名單，請聯絡 Dr. Dahiya 新增。"));
@@ -285,15 +285,12 @@ renderTypes();
 render();
 if (store) {
     watch();
-    store.onUser(u => { user = u; renderUser(); });
-    $("login").onclick = async () => {
-        try { await store.login(); }
-        catch (e) {
-            if (["auth/popup-closed-by-user", "auth/cancelled-popup-request"].includes(e.code)) return;
-            console.error(e);
-            notice(e.code === "auth/popup-blocked" ? t("Your browser blocked the login window. Please allow pop-ups for this site.", "瀏覽器封鎖了登入視窗，請允許本網站的彈出式視窗。") : t("Login did not work. Please try again.", "登入失敗，請再試一次。"));
-        }
-    };
+    store.onUser(u => {
+        user = u;
+        renderUser();
+        // "Add schedule" on the Members page links here with #add.
+        if (u?.approved && location.hash === "#add") { history.replaceState(null, "", location.pathname); openForm(); }
+    });
     $("logout").onclick = () => store.logout();
 } else {
     notice(t("The calendar is being set up. Please come back soon.", "行事曆設定中，請稍後再來。"));
