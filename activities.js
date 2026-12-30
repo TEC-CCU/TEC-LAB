@@ -1,11 +1,13 @@
 // Lab activities page: photos and short stories added by lab members.
 import { createStore } from "./calendar-store.js?v=2";
+import { fixedActivities } from "./activities-data.js?v=1";
 
 const $ = id => document.getElementById(id);
 const ZH = document.documentElement.lang === "zh-Hant";
 const t = (en, zh) => ZH ? zh : en;   // English page text, Chinese page text
 const nice = d => new Intl.DateTimeFormat(ZH ? "zh-TW" : "en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(Date.parse(d + "T00:00:00Z"));
 const PAGE = 9, MAX_PHOTOS = 4, MAX_CHARS = 235000;   // one activity must stay under Firestore's 1 MB limit
+const fixed = fixedActivities.map(a => ({ ...a, fixed: true, title: t(a.title.en, a.title.zh), text: t(a.text.en, a.text.zh) }));
 let items = [], user = null, count = PAGE, stop = () => {}, viewing = null;
 
 function el(tag, cls, text) {
@@ -15,10 +17,11 @@ function el(tag, cls, text) {
     return n;
 }
 function notice(text) { $("notice").textContent = text; $("notice").hidden = !text; }
-const photosOf = a => (Array.isArray(a.photos) ? a.photos : []).filter(p => typeof p === "string" && p.startsWith("data:image/jpeg;base64,"));
+const photosOf = a => a.fixed ? a.photos : (Array.isArray(a.photos) ? a.photos : []).filter(p => typeof p === "string" && p.startsWith("data:image/jpeg;base64,"));
 
 function render() {
-    $("list").replaceChildren(...items.map(a => {
+    const all = [...items, ...fixed].sort((a, b) => b.date.localeCompare(a.date));
+    $("list").replaceChildren(...all.map(a => {
         const card = el("article", "act"), photos = photosOf(a), body = el("div", "body");
         if (photos.length) {
             const b = el("button", "pic"), img = el("img");
@@ -33,8 +36,8 @@ function render() {
         }
         body.append(el("div", "date", nice(a.date)), el("h2", "", a.title));
         if (a.text) body.append(el("p", "text", a.text));
-        body.append(el("p", "muted by", t("Added by ", "新增者：") + a.name));
-        if (user?.approved && (user.admin || user.uid === a.uid)) {
+        if (!a.fixed) body.append(el("p", "muted by", t("Added by ", "新增者：") + a.name));
+        if (!a.fixed && user?.approved && (user.admin || user.uid === a.uid)) {
             const del = el("button", "b b-danger", t("Delete", "刪除"));
             del.type = "button";
             del.onclick = async () => {
@@ -48,7 +51,7 @@ function render() {
         card.append(body);
         return card;
     }));
-    $("empty").hidden = items.length > 0;
+    $("empty").hidden = all.length > 0;
     $("more").hidden = items.length < count;
 }
 
@@ -120,11 +123,12 @@ form.onsubmit = async ev => {
 
 function watch() {
     stop();
-    stop = store.watchActivities(count, list => { items = list; render(); }, e => { console.error(e); $("empty").hidden = false; });
+    stop = store.watchActivities(count, list => { items = list; render(); }, e => console.error(e));
 }
 $("more").onclick = () => { count += PAGE; watch(); };
 
 const store = createStore();
+render();
 if (store) {
     watch();
     store.onUser(u => {
@@ -137,9 +141,8 @@ if (store) {
         else if (u && !u.approved) notice(u.email + t(" is not on the lab member list yet. Please ask Dr. Dahiya to add it.", " 尚未列入實驗室成員名單，請聯絡 Dr. Dahiya 新增。"));
         else notice("");
         render();
-        if (!items.length) $("empty").hidden = false;
         // "Add activity photos" on the Members page links here with #add.
         if (u?.approved && location.hash === "#add") { history.replaceState(null, "", location.pathname); $("add").click(); }
     });
     $("logout").onclick = () => store.logout();
-} else $("empty").hidden = false;
+}
