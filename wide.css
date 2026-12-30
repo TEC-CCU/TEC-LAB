@@ -124,3 +124,6 @@ footer { padding-inline: 0 !important; }
 .nav-links .nav-members { background: #c2410c; color: white; padding: 0.4rem 1rem; border-radius: 8px; white-space: nowrap; }
 .nav-links .nav-members:hover { background: #9a3412; color: white; }
 @media (min-width: 769px) and (max-width: 1100px) { .nav-links { gap: 1rem !important; } }
+
+/* The logo is a link to the home page */
+a.logo { text-decoration: none; cursor: pointer; }
